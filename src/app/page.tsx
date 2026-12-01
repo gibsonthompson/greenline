@@ -161,6 +161,50 @@ export default function Home() {
               </p>
             </div>
 
+            {/* Proof for the copy above: real job photos of the edging and
+                trimming the paragraph and the checklist promise. Each one
+                opens its service page. */}
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+              {[
+                {
+                  href: "/services/edging-and-trimming",
+                  src: "/photos/job-edge-line.jpg",
+                  alt: "Ground-level view of a crisp edge cut between a lawn and a sidewalk",
+                  t: "Every Walk Edged",
+                  d: "Included with every mow",
+                },
+                {
+                  href: "/services/hedge-and-shrub",
+                  src: "/photos/job-hedge-trim.jpg",
+                  alt: "Hedge trimmer working along a tall street-side hedge",
+                  t: "Hedges Kept In Shape",
+                  d: "Trimmed on a set cadence",
+                },
+              ].map((p) => (
+                <Link key={p.href} href={p.href} className="group block">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-forest-2">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(min-width:1080px) 310px, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="mt-2.5 h4 [text-wrap:balance]">{p.t}</div>
+                  {/* Last word and arrow stay together so the arrow never
+                      lands alone on its own line on narrow phones. */}
+                  <p className="text-[0.88rem] text-mute-l">
+                    {p.d.split(" ").slice(0, -1).join(" ")}{" "}
+                    <span className="whitespace-nowrap">
+                      {p.d.split(" ").slice(-1)[0]}{" "}
+                      <span aria-hidden="true" className="inline-block font-bold text-green transition-transform group-hover:translate-x-1">&rarr;</span>
+                    </span>
+                  </p>
+                </Link>
+              ))}
+            </div>
+
             <div className="mt-8 grid gap-6 border-t border-line pt-7 sm:grid-cols-2">
               {[
                 ["Your Weekends Back", "Stop spending Saturday morning behind a mower. We handle it while you are doing something better."],
