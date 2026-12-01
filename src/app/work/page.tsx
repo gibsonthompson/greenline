@@ -57,6 +57,20 @@ export default function WorkPage() {
         </div>
       </figure>
 
+      <figure className="mt-12 border-t-2 border-ink pt-5">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="h3">On The Job</h2>
+          <p className="max-w-[64ch] text-[0.95rem] text-mute-l">
+            Two from the route this fall. A fresh edge along a front walk, and a tall
+            street-side hedge mid-trim.
+          </p>
+        </div>
+        <div className="grid max-w-[760px] grid-cols-1 gap-[2px] bg-forest-3 sm:grid-cols-2">
+          <Image src="/photos/job-edge-line.jpg" alt="Ground-level view of a crisp edge cut between a lawn and a sidewalk" width={1100} height={1467} sizes="380px" className="aspect-[3/4] w-full object-cover" />
+          <Image src="/photos/job-hedge-trim.jpg" alt="Hedge trimmer working along a tall street-side hedge" width={1100} height={1467} sizes="380px" className="aspect-[3/4] w-full object-cover" />
+        </div>
+      </figure>
+
       <h2 className="h2 mt-16">Finished Work</h2>
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
         {["/photos/svc-beds.jpg", "/photos/svc-shrub.jpg", "/photos/svc-mowing.jpg"].map((src) => (

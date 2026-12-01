@@ -3,6 +3,8 @@ export type Service = {
   name: string;
   short: string;
   photo: string;
+  // Optional portrait photo from a real job, shown in the service page sidebar.
+  jobPhoto?: { src: string; alt: string; caption: string };
   homepage: boolean;  // shown in the homepage services grid
   metaTitle: string;
   metaDescription: string;
@@ -26,6 +28,11 @@ export const services: Service[] = [
     short:
       "The crisp lines along your walks and driveway that make a property read as cared for rather than simply cut. Included with every mow.",
     photo: "/photos/svc-edging.jpg",
+    jobPhoto: {
+      src: "/photos/job-edge-line.jpg",
+      alt: "Ground-level view of a crisp edge cut between a lawn and a sidewalk",
+      caption: "A fresh edge along a front walk, shot at ground level so you can see the line.",
+    },
     homepage: true,
     metaTitle: "Lawn Edging And Trimming In The East Bay",
     metaDescription:
@@ -56,6 +63,11 @@ export const services: Service[] = [
     name: "Hedges And Shrubs",
     short: "Shaped so your front yard looks designed instead of overgrown, and stays that way between visits.",
     photo: "/photos/svc-shrub.jpg",
+    jobPhoto: {
+      src: "/photos/job-hedge-trim.jpg",
+      alt: "Hedge trimmer working along a tall street-side hedge",
+      caption: "Mid-trim on a tall street-side hedge, faces cut flat and the top kept level.",
+    },
     homepage: false,
     metaTitle: "Hedge And Shrub Trimming In The East Bay",
     metaDescription:

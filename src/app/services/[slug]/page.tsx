@@ -103,6 +103,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
 
         <aside className="mt-12 lg:mt-0">
+          {s.jobPhoto && (
+            <figure className="mb-8">
+              <div className="relative aspect-[3/4] overflow-hidden bg-forest-2">
+                <Image src={s.jobPhoto.src} alt={s.jobPhoto.alt} fill sizes="(min-width:1080px) 320px, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-2 text-[0.88rem] text-mute-l">{s.jobPhoto.caption}</figcaption>
+            </figure>
+          )}
+
           {review && (
             <figure className="border-l-[3px] border-lime bg-paper-2 p-5">
               <div className="stars mb-2" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
