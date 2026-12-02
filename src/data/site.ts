@@ -5,7 +5,9 @@ export const SITE = {
   phoneDisplay: "(510) 342-9043",
   phoneE164: "+15103429043",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "hello@greenlinelawncare.com", // TODO(gibson)
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://greenlinelawncare.com", // TODO(gibson): domain
+  // The live site is served on www (the bare domain redirects to it), so every
+  // canonical tag, sitemap entry, and schema URL must use www as well.
+  url: "https://www.greenlinelawncarellc.com",
   instagram: "https://www.instagram.com/greenlinelawncare.llc/",
   facebook: "https://www.facebook.com/profile.php?id=61566223880858",
   googlePlaceId: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID || "", // TODO(gibson)

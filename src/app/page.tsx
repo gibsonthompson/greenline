@@ -6,6 +6,22 @@ import ServiceArea from "@/components/ServiceArea";
 import { SITE } from "@/data/site";
 import { homepageServices } from "@/data/services";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Tells Google the site's name for the search result header. Without it Google
+// guesses from the host, which is how results ended up labeled "Vercel".
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  name: SITE.shortName,
+  alternateName: [SITE.name, "Green Line", "Greenline Lawn Care"],
+  url: `${SITE.url}/`,
+  publisher: { "@id": `${SITE.url}/#business` },
+};
+
 const WRAP = "mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)]";
 const PAD = "py-[clamp(3.4rem,5.6vw,5.4rem)]";
 
@@ -41,6 +57,8 @@ const faqs = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+
       {/* ══ HERO ══ */}
       <section className="relative flex min-h-[min(86vh,780px)] items-end overflow-hidden bg-forest">
         <Image
