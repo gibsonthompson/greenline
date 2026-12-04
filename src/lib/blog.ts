@@ -21,10 +21,10 @@ export type BlogPost = {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   "lawn-maintenance": "Lawn Maintenance",
-  "seasonal": "Seasonal Guides",
+  "seasonal": "Seasonal",
   "cost-and-hiring": "Cost and Hiring",
   "diagnosis": "Problem Diagnosis",
-  "local": "City Guides",
+  "local": "Local",
 };
 
 let _client: SupabaseClient | null | undefined;
