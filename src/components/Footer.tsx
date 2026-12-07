@@ -20,10 +20,9 @@ export default function Footer() {
             Mowing, cleanups, gutters, and grounds upkeep for homes and small commercial properties
             across the East Bay.
           </p>
-          <div className="mt-4 flex items-center gap-2">
-            <span className="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span className="text-[0.88rem] text-[#b6c4b2]">5.0 on Google</span>
-          </div>
+          <Link href="/reviews" className="mt-4 inline-block text-[0.88rem] text-[#b6c4b2] underline-offset-4 hover:text-white hover:underline">
+            Read Our Google Reviews
+          </Link>
         </div>
 
         <div>

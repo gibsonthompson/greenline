@@ -89,6 +89,3 @@ export const reviews: Review[] = [
     body: "Outstanding lawn care service. The business is consistently reliable, punctual, and highly professional in all aspects of their work. Every visit is completed with strong attention to detail, and the results are always clean, well-maintained, and visually impressive. Communication is clear and efficient, and the level of care shown in their work reflects a high standard of quality. I would confidently recommend this lawn care service to anyone seeking dependable and professional yard maintenance.",
   },
 ];
-
-// Rating only. No count, per above.
-export const AGGREGATE = { rating: 5.0 };

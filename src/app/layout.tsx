@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/data/site";
 import { services } from "@/data/services";
-import { reviews, AGGREGATE } from "@/data/reviews";
+import { reviews } from "@/data/reviews";
 import { cityPages } from "@/data/city-pages";
 
 export const metadata: Metadata = {
@@ -53,14 +53,9 @@ function businessSchema() {
       })),
     },
     // Self-serving reviews are ineligible for star rich results (Google,
-    // Sept 2019). Included for entity understanding and AI surfaces only.
-    // ratingCount is intentionally omitted: the live Google profile has
-    // more reviews than the six reproduced on this site.
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: AGGREGATE.rating.toFixed(1),
-      bestRating: "5",
-    },
+    // Sept 2019). Individual reviews are included for entity understanding.
+    // No aggregateRating: the site does not state an overall score, so the
+    // live Google profile stays the only source for it.
     review: reviews.map((r) => ({
       "@type": "Review",
       author: { "@type": "Person", name: r.author },

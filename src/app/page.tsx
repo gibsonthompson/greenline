@@ -75,7 +75,7 @@ export default function Home() {
           <h1 className="h1 max-w-[17ch] text-white">The Best-Looking Yard On Your Street</h1>
           <p className="lead mt-5 max-w-[52ch] text-white/95">
             Professional lawn care across the East Bay on a schedule you never have to manage.
-            Rated 5.0 on Google. Send a few photos and your written quote comes back the same day.
+            Send a few photos and your written quote comes back the same day.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/estimate" className="btn btn-l">Get My Free Estimate</Link>
@@ -86,7 +86,7 @@ export default function Home() {
               phones rather than wrapping to a second row. */}
           <div className="mt-8 flex flex-nowrap items-center gap-x-4 text-[0.8rem] text-[#d8e2d4] sm:gap-x-7 sm:text-[0.95rem]">
             <span className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap">
-              <span className="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google
+              <Check /> Free Written Quotes
             </span>
             <span className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap">
               <Check /> Licensed &amp; Insured
@@ -343,7 +343,7 @@ export default function Home() {
             <div>
               <div className="rule" />
               <div className="kicker">Reviews</div>
-              <h2 className="h2 mt-2">Rated 5.0 By Every Customer Who Has Reviewed Us</h2>
+              <h2 className="h2 mt-2">Real Reviews From East Bay Customers</h2>
             </div>
             <p className="text-mute-l">Straight from Google, word for word.</p>
           </div>

@@ -46,7 +46,7 @@ export default function AboutPage() {
 
           <div className="mt-9 grid gap-6 border-t border-line pt-7 sm:grid-cols-2">
             {[
-              ["Rated 5.0 On Google", "Every customer who has left a review has given us five stars."],
+              ["Reviewed On Google", "Our reviews are public on Google, and the ones on this site are copied word for word."],
               ["Licensed And Insured", "Documentation available on request for landlords and property managers."],
               ["Free Written Estimates", "A real price, in writing, usually the same day. No obligation."],
               ["No Long Contracts", "Stay because the work is good, not because you signed something."],

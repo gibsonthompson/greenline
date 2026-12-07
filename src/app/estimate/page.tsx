@@ -26,9 +26,7 @@ export default function EstimatePage() {
             price back the same day, with no cost and no obligation.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.92rem] text-[#d8e2d4]">
-            <span className="inline-flex items-center gap-2">
-              <span className="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 On Google
-            </span>
+            <span>Licensed &amp; insured</span>
             <span>No site visit needed</span>
             <span>No obligation</span>
           </div>

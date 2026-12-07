@@ -40,18 +40,9 @@ export default function GoogleReviews({ limit }: { limit?: number }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:justify-end">
-            <div
-              className="font-[family-name:var(--font-display)] text-[2.4rem] leading-none"
-              style={{ fontVariationSettings: '"wdth" 92, "wght" 800' }}
-            >
-              5.0
-            </div>
-            <div>
-              <Stars />
-              <div className="t-sm text-mute-l">Rated 5.0 out of 5</div>
-            </div>
-          </div>
+          <p className="t-sm max-w-[40ch] text-mute-l sm:text-right">
+            Every review below is copied from our Google profile word for word. Read the rest there.
+          </p>
         </div>
 
         <a
