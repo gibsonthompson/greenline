@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
-import { getAllPosts, getPostBySlug, CATEGORY_LABELS } from "@/lib/blog";
+import { getAllPosts, getPostBySlug, getRedirect, extractFaqs, CATEGORY_LABELS } from "@/lib/blog";
 import { SITE } from "@/data/site";
 
 export const revalidate = 3600;
@@ -23,25 +23,59 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", publishedTime: post.published_at },
+    alternates: { canonical: `${SITE.url}/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      url: `${SITE.url}/blog/${post.slug}`,
+      title: post.title,
+      description: post.description,
+      siteName: SITE.shortName,
+      publishedTime: post.published_at,
+      modifiedTime: post.updated_at,
+    },
   };
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) notFound();
+  if (!post) {
+    const to = await getRedirect(slug);
+    if (to && to !== slug) permanentRedirect(`/blog/${to}`);
+    notFound();
+  }
 
+  const url = `${SITE.url}/blog/${post.slug}`;
+  const faqs = extractFaqs(post.content_html);
   const schema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.published_at,
-    author: { "@type": "Organization", name: SITE.name },
-    publisher: { "@id": `${SITE.url}/#business` },
-    mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.published_at,
+        dateModified: post.updated_at,
+        author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+        publisher: { "@id": `${SITE.url}/#business` },
+        mainEntityOfPage: url,
+        url,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE.url}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+      ...(faqs.length
+        ? [{
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }]
+        : []),
+    ],
   };
 
   return (

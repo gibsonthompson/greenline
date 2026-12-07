@@ -15,6 +15,7 @@ export type BlogPost = {
   content_html: string;
   category: string;
   published_at: string;
+  updated_at: string;
   author: string;
   reading_minutes: number | null;
 };
@@ -69,7 +70,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     // and there is no author column (author is per-business, defaulted below).
     const { data, error } = await client
       .from("blog_generated_posts")
-      .select("slug,title,meta_description,html_content,category,publish_date,word_count")
+      .select("slug,title,meta_description,html_content,category,publish_date,word_count,updated_at")
       .eq("business_id", bizId)
       .eq("status", "published")
       .order("publish_date", { ascending: false });
@@ -83,6 +84,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       published_at: p.publish_date
         ? `${p.publish_date}T12:00:00Z`
         : new Date().toISOString(),
+      updated_at: p.updated_at ?? (p.publish_date ? `${p.publish_date}T12:00:00Z` : new Date().toISOString()),
       author: "Green Line Lawn Care",
       reading_minutes: readingMinutes(p.word_count),
     }));
@@ -94,4 +96,47 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
   const posts = await getAllPosts();
   return posts.find((p) => p.slug === slug) ?? null;
+}
+
+// A post that was retired (merged into another) forwards to its replacement.
+// The blog farm records these in blog_redirects.
+export async function getRedirect(slug: string): Promise<string | null> {
+  try {
+    const client = getBlogFarmClient();
+    if (!client) return null;
+    const bizId = await getBusinessId();
+    if (!bizId) return null;
+    const { data } = await client
+      .from("blog_redirects")
+      .select("to_slug")
+      .eq("business_id", bizId)
+      .eq("from_slug", slug)
+      .maybeSingle();
+    return data?.to_slug ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// FAQ questions and answers from the post's FAQ section, for FAQPage markup.
+// Only the section itself (the farm's <div|section class="faq-section">), only
+// questions that end in "?", and only when there are at least two.
+export function extractFaqs(html: string): { q: string; a: string }[] {
+  const start = html.search(/<(div|section)[^>]*class="[^"]*faq-section/i);
+  if (start < 0) return [];
+  const rest = html.slice(start);
+  const end = rest.search(/<(div|section)[^>]*class="[^"]*(key-takeaways|cta-box|callout)/i);
+  const section = end > 0 ? rest.slice(0, end) : rest;
+  const strip = (x: string) =>
+    x.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+      .replace(/&#0?39;|&apos;/g, "'").replace(/\s+/g, " ").trim();
+  const out: { q: string; a: string }[] = [];
+  const re = /<h[34][^>]*>([\s\S]*?)<\/h[34]>([\s\S]*?)(?=<h[34][^>]*>|$)/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(section))) {
+    const q = strip(m[1]);
+    const a = strip(m[2]);
+    if (q.endsWith("?") && a.length > 20) out.push({ q, a });
+  }
+  return out.length >= 2 ? out : [];
 }
