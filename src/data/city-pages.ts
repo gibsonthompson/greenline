@@ -47,7 +47,8 @@ export const cityPages: CityPage[] = [
     slug: "hayward",
     name: "Hayward",
     county: "Alameda County",
-    waterDistrict: "EBMUD",
+    // Hayward runs its own water utility; it is not an EBMUD city.
+    waterDistrict: "the City of Hayward's own water utility",
     intro: "Mowing, cleanups, and commercial upkeep across Hayward, flats and hills alike.",
     local: "Hayward runs hotter and drier than the shoreline cities, and the hills above Mission Boulevard cure to gold by June. Lawns here fight dormancy pressure all summer, and cutting them short to stretch visits is what kills them. We also handle commercial strips along Mission and Hesperian, where sign islands and parking strips are the first impression a business makes.",
   },
