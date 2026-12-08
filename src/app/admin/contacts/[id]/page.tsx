@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAdminClient } from "@/lib/supabase-admin";
-import { formatDisplay } from "@/lib/phone";
+import { formatDisplay, toE164 } from "@/lib/phone";
+import { isOptedOut } from "@/lib/notify";
+import ReviewRequestButton from "@/components/admin/ReviewRequestButton";
 import { formatServices } from "@/lib/services-format";
 
 export default async function ContactDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -9,7 +11,7 @@ export default async function ContactDetail({ params }: { params: Promise<{ id: 
   const admin = getAdminClient();
   if (!admin) return <p style={{ color: "var(--a-mute)" }}>Database not configured.</p>;
 
-  const [{ data: c }, { data: jobs }, { data: leads }] = await Promise.all([
+  const [{ data: c }, { data: jobs }, { data: leads }, { data: reviewRequests }] = await Promise.all([
     admin.from("gl_contacts").select("*").eq("id", id).maybeSingle(),
     admin
       .from("gl_jobs")
@@ -23,8 +25,18 @@ export default async function ContactDetail({ params }: { params: Promise<{ id: 
       .eq("contact_id", id)
       .order("created_at", { ascending: false })
       .limit(20),
+    admin
+      .from("gl_review_requests")
+      .select("id, created_at, status, error")
+      .eq("contact_id", id)
+      .order("created_at", { ascending: false })
+      .limit(20),
   ]);
   if (!c) notFound();
+
+  const phoneE164 = c.phone ? toE164(c.phone) : null;
+  const reviewBlocked = !phoneE164 ? "No Phone" : (await isOptedOut(phoneE164)) ? "Opted Out" : null;
+  const lastReviewSent = (reviewRequests ?? []).find((r) => r.status === "sent")?.created_at ?? null;
 
   return (
     <div>
@@ -51,6 +63,7 @@ export default async function ContactDetail({ params }: { params: Promise<{ id: 
           </>
         )}
         {c.email && <a href={`mailto:${c.email}`} className="gladmin-chip">Email</a>}
+        <ReviewRequestButton contactId={c.id} lastSentAt={lastReviewSent} blocked={reviewBlocked} />
       </div>
 
       <div className="gladmin-card">
@@ -107,6 +120,33 @@ export default async function ContactDetail({ params }: { params: Promise<{ id: 
       </div>
 
       <div className="gladmin-card">
+        <div className="gladmin-card-header"><h2>Google Review Requests</h2></div>
+        {(reviewRequests?.length ?? 0) === 0 ? (
+          <div className="gladmin-empty">None sent yet.</div>
+        ) : (
+          <div className="gladmin-card-body">
+            <table className="gladmin-tbl">
+              <thead><tr><th>Date</th><th>Result</th></tr></thead>
+              <tbody>
+                {reviewRequests!.map((r) => (
+                  <tr key={r.id}>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      {new Date(r.created_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+                    </td>
+                    <td>
+                      <span className={`gladmin-review-note ${REVIEW_STATUS[r.status]?.tone ?? "muted"}`}>
+                        {REVIEW_STATUS[r.status]?.label ?? r.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div className="gladmin-card">
         <div className="gladmin-card-header"><h2>Estimate Requests</h2></div>
         {(leads?.length ?? 0) === 0 ? (
           <div className="gladmin-empty">None on file.</div>
@@ -134,3 +174,10 @@ export default async function ContactDetail({ params }: { params: Promise<{ id: 
     </div>
   );
 }
+
+const REVIEW_STATUS: Record<string, { label: string; tone: "sent" | "error" | "muted" }> = {
+  sent: { label: "Text Sent", tone: "sent" },
+  suppressed: { label: "Not Sent, Opted Out", tone: "muted" },
+  skipped: { label: "Not Sent, Texting Not Set Up", tone: "error" },
+  error: { label: "Failed To Send", tone: "error" },
+};

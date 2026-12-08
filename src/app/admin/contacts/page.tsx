@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAdminClient } from "@/lib/supabase-admin";
-import { formatDisplay } from "@/lib/phone";
+import { formatDisplay, toE164 } from "@/lib/phone";
+import ReviewRequestButton from "@/components/admin/ReviewRequestButton";
 
 export default async function ContactsPage({
   searchParams,
@@ -26,6 +27,27 @@ export default async function ContactsPage({
 
   const recurringCount = (contacts ?? []).filter((c) => c.is_recurring).length;
 
+  // Last successful review request per customer, and who has opted out of
+  // texts, so each row shows exactly what its button will do.
+  const ids = (contacts ?? []).map((c) => c.id);
+  const phones = (contacts ?? []).map((c) => (c.phone ? toE164(c.phone) : null)).filter(Boolean) as string[];
+  const [{ data: requests }, { data: optouts }] = await Promise.all([
+    ids.length
+      ? admin.from("gl_review_requests").select("contact_id, created_at").eq("status", "sent").in("contact_id", ids).order("created_at", { ascending: false })
+      : Promise.resolve({ data: [] as { contact_id: string; created_at: string }[] }),
+    phones.length
+      ? admin.from("gl_sms_optouts").select("phone").eq("opted_out", true).in("phone", phones)
+      : Promise.resolve({ data: [] as { phone: string }[] }),
+  ]);
+  const lastSent = new Map<string, string>();
+  for (const r of requests ?? []) if (!lastSent.has(r.contact_id)) lastSent.set(r.contact_id, r.created_at);
+  const optedOut = new Set((optouts ?? []).map((o) => o.phone));
+  const blockedReason = (phone: string | null) => {
+    const e164 = phone ? toE164(phone) : null;
+    if (!e164) return "No Phone";
+    return optedOut.has(e164) ? "Opted Out" : null;
+  };
+
   return (
     <div>
       <div className="gladmin-page-header">
@@ -35,10 +57,13 @@ export default async function ContactsPage({
             {contacts?.length ?? 0} shown{!q && recurringCount > 0 ? ` \u00b7 ${recurringCount} recurring` : ""}
           </p>
         </div>
+        <div className="gladmin-actions">
+        <Link href="/admin/settings#review-text" className="gladmin-btn-ghost">Edit Review Text</Link>
         <Link href="/admin/contacts/new" className="gladmin-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 5v14 M5 12h14" /></svg>
           Add Customer
         </Link>
+        </div>
       </div>
 
       <form className="gladmin-pills" action="/admin/contacts" method="get" style={{ alignItems: "center" }}>
@@ -64,6 +89,7 @@ export default async function ContactsPage({
                   <th>Type</th>
                   <th>City</th>
                   <th>Schedule</th>
+                  <th>Google Review</th>
                 </tr>
               </thead>
               <tbody>
@@ -81,6 +107,13 @@ export default async function ContactsPage({
                       {c.is_recurring
                         ? <span className="gladmin-badge-status scheduled">{c.cadence ?? "recurring"}</span>
                         : <span style={{ color: "var(--a-mute-2)" }}>One time</span>}
+                    </td>
+                    <td>
+                      <ReviewRequestButton
+                        contactId={c.id}
+                        lastSentAt={lastSent.get(c.id) ?? null}
+                        blocked={blockedReason(c.phone)}
+                      />
                     </td>
                   </tr>
                 ))}

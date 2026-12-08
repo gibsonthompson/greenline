@@ -6,6 +6,8 @@ import { randomBytes } from "crypto";
 import { getAdminClient } from "@/lib/supabase-admin";
 import { isSignedIn } from "@/lib/admin-auth";
 import { toE164 } from "@/lib/phone";
+import { notifyReviewRequest, isOptedOut } from "@/lib/notify";
+import { REVIEW_TEMPLATE_KEY, validateReviewTemplate } from "@/lib/review-template";
 
 async function guard() {
   if (!(await isSignedIn())) throw new Error("unauthorized");
@@ -109,6 +111,64 @@ export async function updateJob(jobId: string, formData: FormData) {
     .eq("id", jobId);
   revalidatePath(`/admin/jobs/${jobId}`);
   revalidatePath("/admin/calendar");
+}
+
+export type ReviewRequestResult = { ok: boolean; message: string; sentAt?: string };
+
+/**
+ * Texts one customer the Google review link and logs it. Every attempt is
+ * logged, including ones that could not go out, so the Customers page shows
+ * exactly what happened instead of a silent no-op.
+ */
+export async function sendReviewRequest(contactId: string): Promise<ReviewRequestResult> {
+  const admin = await guard();
+  const { data: c } = await admin
+    .from("gl_contacts")
+    .select("id, first_name, phone")
+    .eq("id", contactId)
+    .maybeSingle();
+  if (!c) return { ok: false, message: "Customer not found." };
+
+  const phone = c.phone ? toE164(c.phone) : null;
+  if (!phone) return { ok: false, message: "No valid mobile number on file." };
+  if (await isOptedOut(phone)) {
+    await admin.from("gl_review_requests").insert({
+      contact_id: c.id, phone, status: "suppressed", error: "Customer replied STOP",
+    });
+    revalidateReviewViews(c.id);
+    return { ok: false, message: "This customer opted out of texts." };
+  }
+
+  const res = await notifyReviewRequest({ id: c.id, phone, firstName: c.first_name });
+  const { data: row } = await admin
+    .from("gl_review_requests")
+    .insert({ contact_id: c.id, phone, status: res.status, error: res.error, sms_log_id: res.logId })
+    .select("created_at")
+    .single();
+  revalidateReviewViews(c.id);
+
+  if (res.status === "sent") return { ok: true, message: "Sent", sentAt: row?.created_at };
+  if (res.status === "skipped") return { ok: false, message: "Texting is not set up on the server." };
+  return { ok: false, message: "The text did not go out. Try again in a minute." };
+}
+
+/** Saves the review request text edited in Settings. */
+export async function saveReviewTemplate(text: string): Promise<{ ok: boolean; message: string }> {
+  const admin = await guard();
+  const problem = validateReviewTemplate(text);
+  if (problem) return { ok: false, message: problem };
+  const { error } = await admin.from("gl_settings").upsert(
+    { key: REVIEW_TEMPLATE_KEY, value: { text: text.trim() }, updated_at: new Date().toISOString() },
+    { onConflict: "key" }
+  );
+  if (error) return { ok: false, message: "Could not save. Try again." };
+  revalidatePath("/admin/settings");
+  return { ok: true, message: "Saved. The next review request uses this text." };
+}
+
+function revalidateReviewViews(contactId: string) {
+  revalidatePath("/admin/contacts");
+  revalidatePath(`/admin/contacts/${contactId}`);
 }
 
 export async function ensureCalendarFeed(): Promise<string> {

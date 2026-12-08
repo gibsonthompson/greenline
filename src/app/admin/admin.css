@@ -279,6 +279,30 @@ a.gladmin-stat:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-color: va
 .gladmin-chip.primary:hover { background: var(--a-green-h); }
 .gladmin-chip:hover { background: var(--a-bg); }
 .gladmin-chip.primary:hover { background: var(--a-green-h); }
+.gladmin-chip:disabled { opacity: .6; cursor: wait; }
+
+/* ========== REVIEW REQUESTS ========== */
+.gladmin-review { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.gladmin-review-note {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 650; white-space: nowrap;
+}
+.gladmin-review-note.sent { background: var(--a-green-tint); color: var(--a-green); }
+.gladmin-review-note.error { background: var(--a-red-bg); color: var(--a-red); white-space: normal; }
+.gladmin-review-note.muted { background: var(--a-line-soft); color: var(--a-mute); }
+.gladmin-btn:disabled, .gladmin-btn-ghost:disabled { opacity: .55; cursor: default; }
+.gladmin-btn:disabled:hover { background: var(--a-green); }
+.gladmin-review-editor .gladmin-textarea { width: 100%; }
+.gladmin-review-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--a-mute); }
+.gladmin-review-tags .gladmin-pill { color: var(--a-green); border-color: var(--a-green-tint-line); background: var(--a-green-tint); }
+.gladmin-review-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.gladmin-review-preview {
+  background: var(--a-green-tint); border: 1px solid var(--a-green-tint-line); border-radius: 14px 14px 14px 4px;
+  padding: 12px 14px; font-size: 14px; line-height: 1.45; color: var(--a-ink); max-width: 46ch; overflow-wrap: anywhere;
+}
+.gladmin-review-help { margin-top: 8px; font-size: 12px; color: var(--a-mute); max-width: 60ch; }
+.gladmin-settings-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); align-items: start; }
+.gladmin-settings-grid .gladmin-card { margin-bottom: 0; }
 
 /* ========== BREADCRUMB ========== */
 .gladmin-crumb { font-size: 12.5px; color: var(--a-mute); margin-bottom: 6px; }

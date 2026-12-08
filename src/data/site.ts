@@ -10,14 +10,22 @@ export const SITE = {
   url: "https://www.greenlinelawncarellc.com",
   instagram: "https://www.instagram.com/greenlinelawncare.llc/",
   facebook: "https://www.facebook.com/profile.php?id=61566223880858",
-  googlePlaceId: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID || "", // TODO(gibson)
+  // Short review link from the Google Business Profile ("Ask for reviews").
+  // Opens the review form directly, so it is what customers get texted.
+  googleReviewUrl: "https://g.page/r/CeqbrkaPa22cEBM/review",
+  // The listing itself on Google Maps, where all reviews can be read.
+  googleMapsUrl: "https://www.google.com/maps?cid=11271783705488563178",
   hours: { days: "Monday to Friday", open: "8:00 AM", close: "5:00 PM" },
   region: "the San Francisco Bay Area",
   coreArea: "the East Bay",
 } as const;
 
+/** Opens the "write a review" form on Green Line's Google profile. */
 export function reviewLink(): string {
-  return SITE.googlePlaceId
-    ? `https://search.google.com/local/writereview?placeid=${SITE.googlePlaceId}`
-    : "https://www.google.com/search?q=Green+Line+Lawn+Care+LLC+reviews";
+  return SITE.googleReviewUrl;
+}
+
+/** Opens the Google listing, where every review can be read. */
+export function readReviewsLink(): string {
+  return SITE.googleMapsUrl;
 }

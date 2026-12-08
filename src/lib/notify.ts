@@ -1,7 +1,8 @@
 import "server-only";
 import { getAdminClient } from "./supabase-admin";
 import { toE164, formatDisplay } from "./phone";
-import { SITE } from "@/data/site";
+import { SITE, reviewLink } from "@/data/site";
+import { DEFAULT_REVIEW_TEMPLATE, REVIEW_TEMPLATE_KEY, renderReviewMessage, validateReviewTemplate } from "./review-template";
 
 /* ============================================================================
    NOTIFICATION ROUTING
@@ -74,6 +75,14 @@ type SendArgs = {
   audience: Audience;
   leadId?: string;
   jobId?: string;
+  contactId?: string;
+};
+
+/** What happened to one outbound message, for callers that need to show it. */
+export type SendResult = {
+  status: "sent" | "suppressed" | "skipped" | "error";
+  error: string | null;
+  logId: string | null;
 };
 
 /**
@@ -81,15 +90,21 @@ type SendArgs = {
  * Checks opt-out first, logs the attempt either way, and never throws:
  * a failed text must not fail the request that triggered it.
  */
-export async function send({ to, body, template, audience, leadId, jobId }: SendArgs): Promise<void> {
+export async function send({ to, body, template, audience, leadId, jobId, contactId }: SendArgs): Promise<SendResult> {
   const admin = getAdminClient();
   const from = process.env.TELNYX_FROM_NUMBER;
   const apiKey = process.env.TELNYX_API_KEY;
   const profile = process.env.TELNYX_MESSAGING_PROFILE_ID;
 
-  const log = async (status: string, providerId: string | null, error: string | null, suppressed = false) => {
-    if (!admin) return;
-    await admin.from("gl_sms_log").insert({
+  const log = async (
+    status: SendResult["status"],
+    providerId: string | null,
+    error: string | null,
+    suppressed = false
+  ): Promise<SendResult> => {
+    let logId: string | null = null;
+    if (admin) {
+      const { data } = await admin.from("gl_sms_log").insert({
       direction: "outbound",
       to_number: to,
       from_number: from ?? null,
@@ -99,23 +114,25 @@ export async function send({ to, body, template, audience, leadId, jobId }: Send
       suppressed,
       lead_id: leadId ?? null,
       job_id: jobId ?? null,
+      contact_id: contactId ?? null,
       provider_id: providerId,
       status,
       error,
-    });
+      }).select("id").maybeSingle();
+      logId = (data?.id as string | undefined) ?? null;
+    }
+    return { status, error, logId };
   };
 
   // STOP is honoured for every audience. If an internal number opts out the
   // log records it as suppressed, which is how you diagnose "why did the
   // alerts stop" instead of guessing.
   if (await isOptedOut(to)) {
-    await log("suppressed", null, "recipient opted out", true);
-    return;
+    return log("suppressed", null, "recipient opted out", true);
   }
 
   if (!apiKey || !from) {
-    await log("skipped", null, "TELNYX env not configured");
-    return;
+    return log("skipped", null, "TELNYX env not configured");
   }
 
   try {
@@ -125,10 +142,10 @@ export async function send({ to, body, template, audience, leadId, jobId }: Send
       body: JSON.stringify({ from, to, text: body, ...(profile ? { messaging_profile_id: profile } : {}) }),
     });
     const json = await res.json().catch(() => null);
-    if (res.ok) await log("sent", json?.data?.id ?? null, null);
-    else await log("error", null, JSON.stringify(json?.errors ?? res.status));
+    if (res.ok) return log("sent", json?.data?.id ?? null, null);
+    return log("error", null, JSON.stringify(json?.errors ?? res.status));
   } catch (e) {
-    await log("error", null, e instanceof Error ? e.message : "unknown");
+    return log("error", null, e instanceof Error ? e.message : "unknown");
   }
 }
 
@@ -238,15 +255,29 @@ export async function notifyCompleted(job: { id: string; phone: string }) {
   });
 }
 
-export async function notifyReviewRequest(job: { id: string; phone: string; reviewUrl: string }) {
-  await send({
-    to: job.phone,
+/** The saved review text from Settings, or the default if none is saved
+ *  (or the saved one is somehow unusable). */
+export async function getReviewTemplate(): Promise<string> {
+  const admin = getAdminClient();
+  if (!admin) return DEFAULT_REVIEW_TEMPLATE;
+  const { data } = await admin.from("gl_settings").select("value").eq("key", REVIEW_TEMPLATE_KEY).maybeSingle();
+  const text = typeof data?.value?.text === "string" ? data.value.text : "";
+  return text && !validateReviewTemplate(text) ? text : DEFAULT_REVIEW_TEMPLATE;
+}
+
+/** Texts a customer the Google review link, using the text saved in
+ *  Settings. Sent by hand from the Customers page, one tap per customer,
+ *  and logged in gl_review_requests. */
+export async function notifyReviewRequest(contact: {
+  id: string; phone: string; firstName: string | null;
+}): Promise<SendResult> {
+  const template = await getReviewTemplate();
+  return send({
+    to: contact.phone,
     audience: "customer",
     template: "customer-review",
-    jobId: job.id,
-    body:
-      `Green Line Lawn Care: Hope the yard is looking good. If we did right by you, ` +
-      `a quick Google review helps us a lot: ${job.reviewUrl} Reply STOP to opt out.`,
+    contactId: contact.id,
+    body: renderReviewMessage(template, contact.firstName, reviewLink()),
   });
 }
 

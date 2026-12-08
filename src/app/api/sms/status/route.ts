@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase-admin";
 import { setOptOut, notifySystem } from "@/lib/notify";
 import { toE164 } from "@/lib/phone";
+import { SITE } from "@/data/site";
 
 export const runtime = "nodejs";
 
@@ -73,7 +74,7 @@ export async function POST(req: NextRequest) {
           headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
           body: JSON.stringify({
             from: fromNum, to: from,
-            text: "Green Line Lawn Care. Call or text (925) 436-6691 for help. Reply STOP to opt out.",
+            text: `Green Line Lawn Care. Call or text ${SITE.phoneDisplay} for help. Reply STOP to opt out.`,
           }),
         }).catch(() => {});
       }

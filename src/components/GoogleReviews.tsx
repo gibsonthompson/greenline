@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { reviews } from "@/data/reviews";
-import { reviewLink } from "@/data/site";
+import { readReviewsLink } from "@/data/site";
 
 // Google-styled cards using the official Google mark.
 function GoogleMark({ size = 28 }: { size?: number }) {
@@ -46,7 +46,7 @@ export default function GoogleReviews({ limit }: { limit?: number }) {
         </div>
 
         <a
-          href={reviewLink()}
+          href={readReviewsLink()}
           rel="noopener"
           className="btn btn-p mt-4 w-full text-[0.95rem] sm:mt-5"
         >
