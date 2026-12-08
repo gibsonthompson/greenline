@@ -4,6 +4,16 @@ import Link from "next/link";
 import { getAllPosts, getPostBySlug, getRedirect, extractFaqs, CATEGORY_LABELS } from "@/lib/blog";
 import { SITE } from "@/data/site";
 
+// The first photo in the post doubles as its share image and article image.
+// Falls back to the site's main photo so every post has one.
+function postImage(html: string): { url: string; alt: string } {
+  const m = html.match(/<img\b[^>]*>/i);
+  const src = m?.[0].match(/\ssrc="([^"]+)"/i)?.[1];
+  const alt = m?.[0].match(/\salt="([^"]*)"/i)?.[1] ?? "";
+  if (src && src.startsWith("/")) return { url: `${SITE.url}${src}`, alt };
+  return { url: `${SITE.url}/photos/hero-wide.jpg`, alt: "A freshly mowed and edged East Bay front lawn" };
+}
+
 export const revalidate = 3600;
 export const dynamicParams = true;
 
@@ -20,6 +30,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return {};
+  const image = postImage(post.content_html);
   return {
     title: post.title,
     description: post.description,
@@ -32,6 +43,13 @@ export async function generateMetadata({
       siteName: SITE.shortName,
       publishedTime: post.published_at,
       modifiedTime: post.updated_at,
+      images: [{ url: image.url, alt: image.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [image.url],
     },
   };
 }
@@ -47,6 +65,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   const url = `${SITE.url}/blog/${post.slug}`;
   const faqs = extractFaqs(post.content_html);
+  const image = postImage(post.content_html);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -60,6 +79,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         publisher: { "@id": `${SITE.url}/#business` },
         mainEntityOfPage: url,
         url,
+        image: [image.url],
       },
       {
         "@type": "BreadcrumbList",
