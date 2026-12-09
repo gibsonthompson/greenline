@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { services } from "@/data/services";
 import { processPhoto } from "@/lib/image-pipeline";
+import { SITE } from "@/data/site";
 
 // Four steps, three fields max per step (build spec 8.2). Progress is
 // the line device filling left to right, not a dot stepper. Steps are
@@ -248,7 +249,7 @@ export default function EstimateForm() {
       setSubmitError(
         e instanceof Error
           ? e.message
-          : "Something went wrong sending your request. Call us instead: (925) 436-6691."
+          : `Something went wrong sending your request. Call or text us instead: ${SITE.phoneDisplay}.`
       );
       setSubmitting(false);
     }

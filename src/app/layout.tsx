@@ -6,6 +6,7 @@ import { SITE } from "@/data/site";
 import { services } from "@/data/services";
 import { reviews } from "@/data/reviews";
 import { cityPages } from "@/data/city-pages";
+import SiteAnalytics from "@/components/SiteAnalytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   },
   description:
     "Owner-operated lawn care across the East Bay. Weekly and every-other-week mowing, cleanups, and gutters. Send a few photos and get a price the same day.",
+  // Google Search Console ownership check (HTML tag method).
+  verification: { google: "O9r_fpSdTwk6e6Aq0mt6pSbnCLDbmALDPbovNajG478" },
   openGraph: {
     siteName: SITE.shortName,
     type: "website",
@@ -74,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SiteAnalytics />
       </body>
     </html>
   );

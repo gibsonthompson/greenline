@@ -4,6 +4,18 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The original Vercel address still served a full copy of the site, so
+  // Google saw two sites and split the credit. Send it to the real domain.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "greenline-steel.vercel.app" }],
+        destination: "https://www.greenlinelawncarellc.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
