@@ -21,6 +21,11 @@ import { getAdminClient } from "./supabase-admin";
    cookie is HMAC-signed, httpOnly and sameSite=lax. The login route adds a
    per-IP throttle on top, which also guards the seeded default before any row
    exists.
+
+   Owner PIN: set ADMIN_PIN in the Vercel environment and that PIN always
+   signs in, alongside whatever PINs are saved in Settings. It is never stored
+   in the database, so a forgotten or changed Settings PIN can't lock the owner
+   out. It still counts toward the 5-miss lockout like any other attempt.
    ============================================================================ */
 
 // Seeded starting PIN. Active until a custom PIN is saved from Settings.
@@ -31,6 +36,17 @@ const SESSION_HOURS = 12;
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MIN = 15;
 const MAX_PINS = 5;
+
+/** The owner PIN from the ADMIN_PIN env var, or null if unset or not 4 to 10 digits. */
+function envPin(): string | null {
+  const v = (process.env.ADMIN_PIN || "").trim();
+  return /^\d{4,10}$/.test(v) ? v : null;
+}
+
+function isEnvPin(pin: string): boolean {
+  const e = envPin();
+  return !!e && safeEq(pin, e);
+}
 
 function secret(): string {
   return process.env.ADMIN_SESSION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "insecure-dev-secret";
@@ -129,11 +145,13 @@ export async function setPin(pin: string): Promise<{ ok: boolean; error?: string
  *  one. This preserves the original single-PIN behaviour. */
 export async function changePin(currentPin: string, newPin: string): Promise<{ ok: boolean; error?: string }> {
   const row = await getAuthRow();
-  if (row) {
-    const matches = row.pins.some((p) => safeEq(hashPin(currentPin, p.salt), p.hash));
-    if (!matches) return { ok: false, error: "Current PIN is incorrect." };
-  } else {
-    if (!safeEq(currentPin, DEFAULT_PIN)) return { ok: false, error: "Current PIN is incorrect." };
+  if (!isEnvPin(currentPin)) {
+    if (row) {
+      const matches = row.pins.some((p) => safeEq(hashPin(currentPin, p.salt), p.hash));
+      if (!matches) return { ok: false, error: "Current PIN is incorrect." };
+    } else {
+      if (!safeEq(currentPin, DEFAULT_PIN)) return { ok: false, error: "Current PIN is incorrect." };
+    }
   }
   return setPin(newPin);
 }
@@ -154,7 +172,7 @@ export async function addPin(
   // No custom PIN yet: the seeded default must authorize the add, and it
   // becomes the first stored PIN so it keeps working alongside the new one.
   if (!row) {
-    if (!safeEq(currentPin, DEFAULT_PIN)) return { ok: false, error: "Current PIN is incorrect." };
+    if (!safeEq(currentPin, DEFAULT_PIN) && !isEnvPin(currentPin)) return { ok: false, error: "Current PIN is incorrect." };
     const dSalt = randomBytes(16).toString("hex");
     row = {
       pins: [{ hash: hashPin(DEFAULT_PIN, dSalt), salt: dSalt, label: "PIN" }],
@@ -162,7 +180,7 @@ export async function addPin(
       locked_until: null,
     };
   } else {
-    const authorized = row.pins.some((p) => safeEq(hashPin(currentPin, p.salt), p.hash));
+    const authorized = isEnvPin(currentPin) || row.pins.some((p) => safeEq(hashPin(currentPin, p.salt), p.hash));
     if (!authorized) return { ok: false, error: "Current PIN is incorrect." };
   }
 
@@ -195,7 +213,7 @@ export async function verifyPin(pin: string): Promise<{ ok: boolean; error?: str
   // No custom PIN saved yet: the seeded default is the only valid PIN. The
   // per-IP throttle in the login route guards this path against brute force.
   if (!row) {
-    if (safeEq(pin, DEFAULT_PIN)) return { ok: true };
+    if (safeEq(pin, DEFAULT_PIN) || isEnvPin(pin)) return { ok: true };
     return { ok: false, error: "Incorrect PIN." };
   }
 
@@ -204,7 +222,7 @@ export async function verifyPin(pin: string): Promise<{ ok: boolean; error?: str
     return { ok: false, error: `Too many attempts. Try again in ${mins} minute${mins > 1 ? "s" : ""}.` };
   }
 
-  const matches = row.pins.some((p) => safeEq(hashPin(pin, p.salt), p.hash));
+  const matches = isEnvPin(pin) || row.pins.some((p) => safeEq(hashPin(pin, p.salt), p.hash));
   if (matches) {
     await putAuthRow({ ...row, failed_attempts: 0, locked_until: null });
     return { ok: true };
