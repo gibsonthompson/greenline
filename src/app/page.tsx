@@ -48,7 +48,7 @@ const steps = [
 const faqs = [
   { q: "Do you do gardening or just mowing?", a: "Both. Besides weekly mowing we handle the rest of the yard: hedge trimming, weed removal, mulch and rock, leaf and yard cleanups, gutters, new sod, seeding and full landscape redesigns. Most customers start with mowing and add the rest as it comes up." },
   { q: "What areas do you serve?", a: "We are based in Hayward and run regular routes in Hayward, Castro Valley, San Lorenzo, San Leandro, Union City, Fremont, Newark and Oakland. Bigger jobs outside those cities are quoted one at a time." },
-  { q: "How fast will I hear back?", a: "Same day if you reach us during business hours. Next morning if you send it late at night or over the weekend." },
+  { q: "How fast will I hear back?", a: "Usually the same day. We are open 24 hours, so you can call or text any time, and a request sent late at night gets an answer first thing the next morning." },
   { q: "Do I need to be home?", a: "No. We can price most yards off photos, which is why the form asks for them. If yours is unusual enough that we need to see it in person, we'll say so and set up a time." },
   { q: "How often does my lawn need cutting?", a: "Weekly from about March through October while it's actively growing, then every other week once it slows down. We adjust as the season changes instead of holding you to one schedule year-round." },
   { q: "What happens to the clippings?", a: "Usually we mulch them back into the lawn, where they break down and feed it. If the grass got ahead of us, or it's a cleanup job, we bag it and take it with us." },
@@ -461,7 +461,7 @@ export default function Home() {
             <Link href="/estimate" className="btn btn-l">Get My Free Estimate</Link>
             <a href={`tel:${SITE.phoneE164}`} className="btn btn-o">Call {SITE.phoneDisplay}</a>
             <p className="t-sm text-center text-[#c3d0bf]">
-              Monday To Friday, {SITE.hours.open} To {SITE.hours.close}
+              {SITE.hours.label}
             </p>
           </div>
         </div>

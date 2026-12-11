@@ -60,8 +60,7 @@ export default function EstimatePage() {
           <p className="mx-auto mt-6 max-w-2xl text-center text-[0.92rem] text-mute-l">
             {/* Phone link sits at the END of the sentence on purpose, so no
                 punctuation trails it and gets pushed to its own line. */}
-            Would you rather talk it through? We answer {SITE.hours.days},{" "}
-            {SITE.hours.open} to {SITE.hours.close}. Call or text{" "}
+            Would you rather talk it through? {SITE.hours.sentence} Call or text{" "}
             <a href={`tel:${SITE.phoneE164}`} className="tap font-bold text-green">
               {SITE.phoneDisplay}
             </a>

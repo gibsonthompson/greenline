@@ -89,13 +89,8 @@ export default function Footer() {
                 {SITE.phoneDisplay}
               </a>
             </li>
-            <li>
-              <a href={`mailto:${SITE.email}`} className="text-[0.93rem] text-[#b6c4b2] hover:text-white">
-                {SITE.email}
-              </a>
-            </li>
             <li className="text-[0.9rem] text-[#8fa08c]">
-              Monday To Friday, {SITE.hours.open} To {SITE.hours.close}
+              {SITE.hours.label}
             </li>
             <li className="text-[0.9rem] text-[#8fa08c]">Licensed And Insured</li>
             <li className="flex gap-4 pt-1">

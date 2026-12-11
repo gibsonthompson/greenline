@@ -12,9 +12,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: "Hayward Lawn Care & Gardening Service | Green Line Lawn Care",
-    // Short brand suffix keeps page titles under the roughly 60 characters
-    // Google shows before cutting them off.
-    template: "%s | Green Line",
+    // Full brand name on every page. Page titles lead with the service and
+    // city, so if Google cuts a long title it cuts the brand at the end, not
+    // the keywords, and Google shows the site name above the result anyway.
+    template: "%s | Green Line Lawn Care",
   },
   description:
     "Owner-operated lawn care and gardening in Hayward, Castro Valley, San Leandro and nearby cities. Weekly mowing, cleanups, gutters and more. Same-day quotes.",
@@ -34,7 +35,6 @@ function businessSchema() {
     "@id": `${SITE.url}/#business`,
     name: SITE.name,
     telephone: "+1-510-342-9043",
-    email: SITE.email,
     url: SITE.url,
     image: `${SITE.url}/photos/hero-wide.jpg`,
     logo: `${SITE.url}/brand/logo.png`,
@@ -45,9 +45,11 @@ function businessSchema() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "17:00",
+        // Open 24 hours every day, matching the Google Business Profile.
+        // 00:00 to 23:59 is Google's documented way to mark 24-hour days.
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
       },
     ],
     sameAs: [SITE.instagram, SITE.facebook],

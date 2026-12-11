@@ -20,7 +20,7 @@ export default function ThankYouPage() {
           price by text or a call, usually the same day and always within one business day.
         </p>
         <p className="mt-4 text-mute-l">
-          Need us sooner? We answer {SITE.hours.days}, {SITE.hours.open} to {SITE.hours.close}.
+          Need us sooner? {SITE.hours.sentence}
           Call or text{" "}
           <a href={`tel:${SITE.phoneE164}`} className="font-semibold text-green underline underline-offset-2">
             {SITE.phoneDisplay}

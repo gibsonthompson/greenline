@@ -45,7 +45,7 @@ export default function TermsPage() {
       </p>
       <h2>Contact</h2>
       <p>
-        {SITE.name}, {SITE.phoneDisplay}, {SITE.email}.
+        {SITE.name}, {SITE.phoneDisplay}.
       </p>
       </div>
     </article>

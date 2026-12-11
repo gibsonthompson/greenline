@@ -46,12 +46,12 @@ export default function PrivacyPage() {
       <h2>Retention And Your Choices</h2>
       <p>
         We keep records of estimates and jobs for our business records. You can ask us to delete
-        your information at any time by calling {SITE.phoneDisplay} or emailing {SITE.email}, and
+        your information at any time by calling or texting {SITE.phoneDisplay}, and
         we will honor it unless a record is required for legal or accounting reasons.
       </p>
       <h2>Contact</h2>
       <p>
-        {SITE.name}, {SITE.phoneDisplay}, {SITE.email}.
+        {SITE.name}, {SITE.phoneDisplay}.
       </p>
       </div>
     </article>
