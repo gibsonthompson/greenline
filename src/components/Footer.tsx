@@ -17,8 +17,8 @@ export default function Footer() {
         <div>
           <Image src="/brand/logo.png" alt="Green Line Lawn Care" width={644} height={366} className="h-[58px] w-auto" />
           <p className="mt-4 max-w-[36ch] text-[0.93rem] text-[#b6c4b2]">
-            Mowing, cleanups, gutters, and grounds upkeep for homes and small commercial properties
-            across the East Bay.
+            Lawn care, cleanups, gutters and gardening for homes and small commercial properties in
+            Hayward and nearby East Bay cities.
           </p>
           <Link href="/reviews" className="mt-4 inline-block text-[0.88rem] text-[#b6c4b2] underline-offset-4 hover:text-white hover:underline">
             Read Our Google Reviews
@@ -60,7 +60,7 @@ export default function Footer() {
         <div>
           <h2 className="h4 mb-3 text-green">Service Area</h2>
           <ul className="flex flex-col gap-2">
-            {cityPages.slice(0, 7).map((c) => (
+            {cityPages.map((c) => (
               <li key={c.slug}>
                 <Link href={`/areas/${c.slug}`} className="text-[0.93rem] text-[#b6c4b2] hover:text-white">
                   {c.name}

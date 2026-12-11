@@ -11,11 +11,11 @@ import SiteAnalytics from "@/components/SiteAnalytics";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Green Line Lawn Care | Lawn Mowing & Cleanups | East Bay, CA",
+    default: "Lawn Care & Gardening Service In Hayward, CA | Green Line Lawn Care",
     template: "%s | Green Line Lawn Care",
   },
   description:
-    "Owner-operated lawn care across the East Bay. Weekly and every-other-week mowing, cleanups, and gutters. Send a few photos and get a price the same day.",
+    "Owner-operated lawn care and gardening in Hayward, Castro Valley, San Leandro and nearby East Bay cities. Weekly mowing, yard cleanups, gutters and more. Same-day quotes.",
   // Google Search Console ownership check (HTML tag method).
   verification: { google: "O9r_fpSdTwk6e6Aq0mt6pSbnCLDbmALDPbovNajG478" },
   openGraph: {
@@ -37,6 +37,8 @@ function businessSchema() {
     image: `${SITE.url}/photos/hero-wide.jpg`,
     logo: `${SITE.url}/brand/logo.png`,
     priceRange: "$$",
+    // Service-area business: city only, no street address.
+    address: { "@type": "PostalAddress", addressLocality: SITE.baseCity, addressRegion: "CA", addressCountry: "US" },
     areaServed: cityPages.map((c) => ({ "@type": "City", name: c.name })),
     openingHoursSpecification: [
       {

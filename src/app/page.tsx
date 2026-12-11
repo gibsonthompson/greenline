@@ -46,6 +46,8 @@ const steps = [
 ];
 
 const faqs = [
+  { q: "Do you do gardening or just mowing?", a: "Both. Besides weekly mowing we handle the rest of the yard: hedge trimming, weed removal, mulch and rock, leaf and yard cleanups, gutters, new sod, seeding and full landscape redesigns. Most customers start with mowing and add the rest as it comes up." },
+  { q: "What areas do you serve?", a: "We are based in Hayward and run regular routes in Hayward, Castro Valley, San Lorenzo, San Leandro, Union City, Fremont, Newark and Oakland. Bigger jobs outside those cities are quoted one at a time." },
   { q: "How fast will I hear back?", a: "Same day if you reach us during business hours. Next morning if you send it late at night or over the weekend." },
   { q: "Do I need to be home?", a: "No. We can price most yards off photos, which is why the form asks for them. If yours is unusual enough that we need to see it in person, we'll say so and set up a time." },
   { q: "How often does my lawn need cutting?", a: "Weekly from about March through October while it's actively growing, then every other week once it slows down. We adjust as the season changes instead of holding you to one schedule year-round." },
@@ -72,10 +74,11 @@ export default function Home() {
         />
         <div className="hero-veil" aria-hidden="true" />
         <div className={`relative w-full ${WRAP} pb-[clamp(3rem,5vw,4.5rem)] pt-[clamp(6rem,10vw,8.5rem)]`}>
-          <h1 className="h1 max-w-[17ch] text-white">The Best-Looking Yard On Your Street</h1>
-          <p className="lead mt-5 max-w-[52ch] text-white/95">
-            Professional lawn care across the East Bay on a schedule you never have to manage.
-            Send a few photos and your written quote comes back the same day.
+          <h1 className="h1 max-w-[17ch] text-white [text-wrap:balance]">Hayward Lawn Care And Gardening Service</h1>
+          <p className="lead mt-5 max-w-[56ch] text-white/95">
+            The best-looking yard on your street, without managing it yourself. Weekly lawn mowing,
+            yard cleanups and gardening across Hayward, Castro Valley, San Leandro and nearby East
+            Bay cities. Send a few photos and your written quote comes back the same day.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/estimate" className="btn btn-l">Get My Free Estimate</Link>
@@ -114,10 +117,11 @@ export default function Home() {
             <div>
               <div className="rule" />
               <div className="kicker">Services</div>
-              <h2 className="h2 mt-2">Complete Lawn And Property Care</h2>
+              <h2 className="h2 mt-2 [text-wrap:balance]">Lawn Mowing, Cleanups And Gardening Services</h2>
             </div>
             <p className="text-mute-l">
-              Everything your property needs to look its best, handled by one company on one schedule.
+              Everything your yard needs, from weekly mowing to seasonal cleanups, handled by one
+              {" "}{SITE.baseCity}-based company on one schedule.
             </p>
           </div>
 
@@ -144,7 +148,22 @@ export default function Home() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-7">
             <p className="text-mute-l">
-              Also available: hedge and shrub trimming, and grounds upkeep for commercial properties.
+              Also available:{" "}
+              {[
+                ["sod installation", "/services/sod-installation"],
+                ["lawn seeding", "/services/grass-seeding"],
+                ["landscape design", "/services/landscape-design"],
+                ["mulch and rock", "/services/mulch-and-plantings"],
+                ["tree removal", "/services/tree-removal"],
+                ["commercial landscape maintenance", "/services/commercial-maintenance"],
+              ].map(([label, href], i, arr) => (
+                <span key={href}>
+                  <Link href={href} className="font-semibold text-green underline-offset-4 hover:underline">
+                    {label}
+                  </Link>
+                  {i < arr.length - 2 ? ", " : i === arr.length - 2 ? " and " : "."}
+                </span>
+              ))}
             </p>
             <Link href="/services" className="tap ml-auto font-bold text-green">View All Services &rarr;</Link>
           </div>
@@ -157,15 +176,15 @@ export default function Home() {
           <div>
             <div className="rule" />
             <div className="kicker">Why Green Line</div>
-            <h2 className="h2 mt-2">Why East Bay Homeowners Choose Green Line</h2>
+            <h2 className="h2 mt-2 [text-wrap:balance]">Why Hayward Homeowners Choose Green Line</h2>
             <div className="[&>p]:mt-4 [&>p]:max-w-[56ch]">
               <p>
                 Your yard should be the reason neighbors slow down when they drive past. Not the
                 reason you park in the garage and hope nobody looks.
               </p>
               <p>
-                Green Line keeps East Bay properties looking their best all year on a schedule you
-                never have to think about. We show up when we said we would, cut and edge to a
+                Green Line keeps yards in Hayward and the nearby East Bay cities looking their best
+                all year on a schedule you never have to think about. We show up when we said we would, cut and edge to a
                 standard the whole street can see, and haul every scrap off your property before we go.
               </p>
               <p>
@@ -185,7 +204,7 @@ export default function Home() {
             <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {[
                 {
-                  href: "/services/edging-and-trimming",
+                  href: "/services/mowing",
                   src: "/photos/job-edge-line.jpg",
                   alt: "Ground-level view of a crisp edge cut between a lawn and a sidewalk",
                   t: "Every Walk Edged",
@@ -275,7 +294,7 @@ export default function Home() {
           <div className="mb-10">
             <div className="rule" />
             <div className="kicker">Our Work</div>
-            <h2 className="h2 mt-2 text-white">Before And After</h2>
+            <h2 className="h2 mt-2 text-white [text-wrap:balance]">Yard Cleanup And Gutter Cleaning, Before And After</h2>
           </div>
 
           <figure className="mt-8">
@@ -321,7 +340,7 @@ export default function Home() {
             <div>
               <div className="rule" />
               <div className="kicker">How It Works</div>
-              <h2 className="h2 mt-2">Three Steps To A Yard You Never Worry About</h2>
+              <h2 className="h2 mt-2 [text-wrap:balance]">How Our Lawn Service Works</h2>
             </div>
             <p className="text-mute-l">Most customers go from first message to scheduled service in under two business days.</p>
           </div>
@@ -343,7 +362,7 @@ export default function Home() {
             <div>
               <div className="rule" />
               <div className="kicker">Reviews</div>
-              <h2 className="h2 mt-2">Real Reviews From East Bay Customers</h2>
+              <h2 className="h2 mt-2 [text-wrap:balance]">Lawn Care Reviews From East Bay Customers</h2>
             </div>
             <p className="text-mute-l">Straight from Google, word for word.</p>
           </div>
@@ -358,7 +377,7 @@ export default function Home() {
             <div>
               <div className="rule" />
               <div className="kicker">Pricing</div>
-              <h2 className="h2 mt-2">Straightforward Pricing, No Surprises</h2>
+              <h2 className="h2 mt-2 [text-wrap:balance]">Lawn Care Pricing In Hayward</h2>
             </div>
             <p className="text-mute-l">You get your price in writing before any work starts. That is the number you pay.</p>
           </div>
@@ -400,7 +419,7 @@ export default function Home() {
             <div>
               <div className="rule" />
               <div className="kicker">Questions</div>
-              <h2 className="h2 mt-2">Questions Before You Book</h2>
+              <h2 className="h2 mt-2 [text-wrap:balance]">Lawn Care Questions</h2>
             </div>
             <p className="text-mute-l">If yours is not here, call or text and you will get a straight answer.</p>
           </div>
@@ -420,7 +439,7 @@ export default function Home() {
         <Image src="/photos/hero-square.jpg" alt="" fill sizes="100vw" className="object-cover brightness-[.36] saturate-[1.1]" />
         <div className={`relative ${WRAP} grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]`}>
           <div>
-            <h2 className="h2 max-w-[19ch] text-white">Get Your Free Estimate Today</h2>
+            <h2 className="h2 max-w-[19ch] text-white [text-wrap:balance]">Get A Free Lawn Care Estimate In Hayward</h2>
             <p className="lead mt-4 max-w-[52ch] text-white/90">
               Send a few photos of your property and your written quote comes back the same day.
               No cost, no obligation, and no pressure if the number is not right for you.

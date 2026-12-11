@@ -32,10 +32,10 @@ export default async function BlogIndex() {
             </Link>{" "}
             and{" "}
             <Link
-              href="/services/edging-and-trimming"
+              href="/services/grass-seeding"
               className="text-green underline underline-offset-2"
             >
-              why the edge matters
+              how to fix a thin lawn
             </Link>
             .
           </p>

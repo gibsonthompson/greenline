@@ -5,6 +5,7 @@ import Link from "next/link";
 import { services, getService } from "@/data/services";
 import { serviceContent } from "@/data/service-content";
 import { reviews } from "@/data/reviews";
+import { cityPages } from "@/data/city-pages";
 import { SITE } from "@/data/site";
 
 export function generateStaticParams() {
@@ -38,7 +39,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       name: s.name,
       serviceType: s.name,
       provider: { "@id": `${SITE.url}/#business` },
-      areaServed: "East Bay, San Francisco Bay Area, CA",
+      areaServed: cityPages.map((c) => ({ "@type": "City", name: `${c.name}, CA` })),
       url: `${SITE.url}/services/${s.slug}`,
     },
     {
@@ -74,7 +75,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <span>{s.name}</span>
           </nav>
           <div className="rule mt-4" />
-          <h1 className="h1 mt-2 max-w-[20ch] text-white">{s.name}</h1>
+          <h1 className="h1 mt-2 max-w-[20ch] text-white [text-wrap:balance]">
+            {s.name} In {SITE.baseCity}, CA
+          </h1>
           <p className="lead mt-4 max-w-[54ch] text-white/90">{content.lead}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/estimate" className="btn btn-l">Get My Free Estimate</Link>
@@ -85,13 +88,35 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] py-12">
         <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden bg-forest-2">
-          <Image src={s.photo} alt={s.name} fill priority sizes="(min-width:1400px) 1300px, 100vw" className="object-cover" />
+          <Image src={s.photo} alt={s.photoAlt} fill priority sizes="(min-width:1400px) 1300px, 100vw" className="object-cover" />
         </div>
       </div>
 
       <div className="mx-auto max-w-[1340px] gap-14 px-[clamp(1.1rem,4.2vw,4rem)] pb-16 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="prose-gl">
           {content.body}
+          {/* Internal links from every service to every city page, with the
+              service named in each link. Helps Google tie the service to the
+              cities, and gives visitors a page about their own city. */}
+          <h2>
+            {s.name} In {SITE.baseCity} And Nearby Cities
+          </h2>
+          <p>
+            Green Line is based in {SITE.baseCity} and offers {s.name.toLowerCase()} across the
+            nearby East Bay cities. Pick yours to see what we know about yards there:
+          </p>
+          <ul className="!ml-0 grid list-none grid-cols-2 gap-2 sm:grid-cols-4">
+            {cityPages.map((c) => (
+              <li key={c.slug} className="!mb-0">
+                <Link
+                  href={`/areas/${c.slug}`}
+                  className="block rounded-full border border-lime/60 bg-lime/10 px-3 py-1.5 text-center text-[0.9rem] font-semibold !no-underline hover:bg-lime/25"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <hr />
           <h2>Common Questions</h2>
           {content.faqs.map((f) => (

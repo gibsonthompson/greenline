@@ -17,7 +17,11 @@ export const SITE = {
   googleMapsUrl: "https://www.google.com/maps?cid=11271783705488563178",
   hours: { days: "Monday to Friday", open: "8:00 AM", close: "5:00 PM" },
   region: "the San Francisco Bay Area",
-  coreArea: "the East Bay",
+  // Home base, from the Instagram bio ("Serving Hayward + nearby East Bay
+  // cities"). Titles and headings lead with it because Google ranks local
+  // businesses partly by distance from where they are based.
+  baseCity: "Hayward",
+  coreArea: "Hayward and the East Bay",
 } as const;
 
 /** Opens the "write a review" form on Green Line's Google profile. */

@@ -14,6 +14,20 @@ const nextConfig: NextConfig = {
         destination: "https://www.greenlinelawncarellc.com/:path*",
         permanent: true,
       },
+      // Edging is part of every mowing visit, so its page was folded into
+      // the lawn mowing page.
+      {
+        source: "/services/edging-and-trimming",
+        destination: "/services/mowing",
+        permanent: true,
+      },
+      // City pages for areas outside the real Hayward-centered routes were
+      // retired. Send anyone with an old link to the service areas page.
+      ...["berkeley", "alameda", "richmond", "el-cerrito"].map((city) => ({
+        source: `/areas/${city}`,
+        destination: "/areas",
+        permanent: true,
+      })),
     ];
   },
   async headers() {

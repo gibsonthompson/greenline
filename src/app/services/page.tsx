@@ -5,9 +5,9 @@ import { services } from "@/data/services";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Lawn Care And Landscaping Services In Hayward, CA",
   description:
-    "Mowing, edging, cleanups, weed removal, hedges, gutters, commercial upkeep, and plantings across the East Bay. Free estimates from photos.",
+    "Lawn mowing, yard and leaf cleanups, gutter cleaning, hedge trimming, sod, seeding, landscape design and tree removal in Hayward and nearby East Bay cities.",
   alternates: { canonical: "/services" },
 };
 
@@ -16,9 +16,10 @@ export default function ServicesPage() {
     <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] pb-16 pt-[clamp(6rem,10vw,8.5rem)]">
       <div className="rule" />
       <div className="kicker">Services</div>
-      <h1 className="h1 mt-2 max-w-[20ch]">Complete Lawn And Property Care</h1>
-      <p className="lead mt-4 max-w-[54ch] text-mute-l">
-        Everything your property needs to look its best, handled by one company on one schedule.
+      <h1 className="h1 mt-2 max-w-[20ch] [text-wrap:balance]">Lawn Care And Landscaping Services In Hayward</h1>
+      <p className="lead mt-4 max-w-[58ch] text-mute-l">
+        Everything your yard needs, from weekly lawn mowing to cleanups, new sod and full
+        landscape redesigns, handled by one owner-operated company based in {SITE.baseCity}.
         Every visit ends with the edges cut and the walks blown clean.
       </p>
 
@@ -30,7 +31,7 @@ export default function ServicesPage() {
             className="group flex flex-col border border-line bg-white transition-shadow hover:shadow-[0_6px_28px_rgba(17,26,19,.10)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-forest-2">
-              <Image src={s.photo} alt={s.name} fill sizes="(min-width:1080px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover saturate-[1.06]" />
+              <Image src={s.photo} alt={s.photoAlt} fill sizes="(min-width:1080px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover saturate-[1.06]" />
             </div>
             <div className="flex flex-1 flex-col gap-2 p-6">
               <h2 className="h3">{s.name}</h2>
