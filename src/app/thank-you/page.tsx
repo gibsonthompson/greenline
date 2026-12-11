@@ -16,8 +16,8 @@ export default function ThankYouPage() {
         <div className="kicker">Free Estimate</div>
         <h1 className="h1 mt-2">Your Request Is In</h1>
         <p className="lead mt-5 text-mute-l">
-          Thank you. We have your details and any photos you sent. You will receive a written
-          price by text or a call, usually the same day and always within one business day.
+          Thank you. We have your details and any photos you sent. Jaydin will text or call you,
+          usually the same day and always within one business day.
         </p>
         <p className="mt-4 text-mute-l">
           Need us sooner? {SITE.hours.sentence}

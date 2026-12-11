@@ -6,7 +6,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "Free Lawn Care Estimate In Hayward",
   description:
-    "Get a free lawn care estimate in Hayward and nearby East Bay cities. Tell us what you need, add a few photos, and get a written price the same day.",
+    "Get a free lawn care estimate in Hayward and nearby East Bay cities. Tell us about your yard, add a few photos, and Jaydin gets back to you the same day.",
   alternates: { canonical: "/estimate" },
 };
 
@@ -20,15 +20,15 @@ export default function EstimatePage() {
         <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] pb-12 pt-[clamp(6rem,10vw,8.5rem)]">
           <div className="rule" />
           <div className="kicker">Free Estimate</div>
-          <h1 className="h1 mt-2 max-w-[18ch] text-white [text-wrap:balance]">Get A Free Lawn Care Estimate</h1>
+          <h1 className="h1 mt-2 max-w-[18ch] text-white [text-wrap:balance]">Let&rsquo;s Get Your Yard Handled</h1>
           <p className="lead mt-4 max-w-[52ch] text-white/90">
-            Four quick steps and a few photos from your camera roll. Most requests get a written
-            price back the same day, with no cost and no obligation.
+            Four quick steps and a few photos from your camera roll. Jaydin texts you back the same
+            day with what your yard needs and when he can start.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.92rem] text-[#d8e2d4]">
             <span>Licensed &amp; Insured</span>
             <span>No Site Visit Needed</span>
-            <span>No Obligation</span>
+            <span>Same-Day Reply</span>
           </div>
         </div>
       </header>

@@ -144,7 +144,7 @@ export default function EstimateForm() {
     if (n === 4) {
       if (!form.name.trim()) e.name = "Enter your name so we know who to ask for.";
       if (form.phone.replace(/\D/g, "").length < 10)
-        e.phone = "Enter a ten-digit phone number so we can send your price.";
+        e.phone = "Enter a ten-digit phone number so Jaydin can get back to you.";
       if (form.email && !/^\S+@\S+\.\S+$/.test(form.email))
         e.email = "That email does not look complete. It is optional, so you can also clear it.";
     }

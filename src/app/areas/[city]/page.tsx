@@ -166,12 +166,12 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </section>
 
       <section className="mt-14 max-w-[72ch]">
-        <h2 className="h3">Getting A Price In {c.name}</h2>
+        <h2 className="h3">Getting Started In {c.name}</h2>
         <p className="mt-3">
           Send a few photos through the <Link href="/estimate" className="text-green underline underline-offset-2">estimate form</Link>{" "}
-          with your {c.name} address and Jaydin will come back with a written price, usually the same
-          day. Regular mowing is priced per visit on a fixed weekday. Cleanups and one-time jobs get a
-          flat price with hauling included. You pay the number you were quoted.
+          with your {c.name} address. Jaydin gets back to you the same day with what your yard needs
+          and when he can start. Regular mowing runs on a fixed weekday, and cleanups and one-time jobs
+          include hauling everything away.
         </p>
       </section>
 

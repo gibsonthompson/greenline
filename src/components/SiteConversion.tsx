@@ -209,8 +209,8 @@ export default function SiteConversion() {
         >
           <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 shadow-2xl">
             <div className="px-1">
-              <p className="text-sm font-bold leading-tight text-ink">Free Lawn Care Quote</p>
-              <p className="mt-0.5 text-xs text-mute-l">Usually back the same day</p>
+              <p className="text-sm font-bold leading-tight text-ink">Get Your Yard Handled</p>
+              <p className="mt-0.5 text-xs text-mute-l">Same-day reply from Jaydin</p>
             </div>
             <a
               href={`tel:${SITE.phoneE164}`}
@@ -225,7 +225,7 @@ export default function SiteConversion() {
               onClick={() => open("Floating Card")}
               className="h-11 rounded-xl bg-green px-4 font-bold text-white hover:bg-green-h"
             >
-              Get My Quote
+              Get Started
             </button>
           </div>
         </div>
@@ -256,15 +256,15 @@ export default function SiteConversion() {
                 </svg>
               </button>
               <h2 id="gl-estimate-title" className="h3 pr-10 text-white [text-wrap:balance]">
-                {isExit ? "Before You Go, Get A Free Quote" : "Get Your Free Lawn Care Quote"}
+                {isExit ? "Before You Go, Let\u2019s Get Your Yard Handled" : "Let\u2019s Get Your Yard Handled"}
               </h2>
               <p className="mt-1.5 text-sm text-white/85 [text-wrap:pretty]">
                 {isExit
-                  ? "Tell us what your yard needs and Jaydin will text you a price, usually the same day. No obligation."
-                  : "Name, number and what you need. Jaydin will text or call with a price, usually the same day."}
+                  ? "Tell us what your yard needs and Jaydin will text you back the same day with a plan."
+                  : "Name, number and what you need. Jaydin will text or call you back the same day."}
               </p>
               <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
-                <span className="rounded-lg bg-white/10 px-2 py-1.5">Free Quote</span>
+                <span className="rounded-lg bg-white/10 px-2 py-1.5">Free Estimate</span>
                 <span className="rounded-lg bg-white/10 px-2 py-1.5">Licensed &amp; Insured</span>
                 <span className="rounded-lg bg-white/10 px-2 py-1.5">Based In {SITE.baseCity}</span>
               </div>
@@ -522,7 +522,7 @@ function QuickEstimateForm({
         disabled={sending}
         className="mt-4 w-full rounded-lg bg-green py-3.5 text-[1.02rem] font-bold text-white hover:bg-green-h disabled:opacity-70"
       >
-        {sending ? "Sending..." : "Get My Free Quote"}
+        {sending ? "Sending..." : "Get My Free Estimate"}
       </button>
     </form>
   );

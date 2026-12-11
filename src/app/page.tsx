@@ -35,12 +35,12 @@ const creds = [
   { t: "The Same Day Every Week", d: "Your yard gets a set weekday, so you always know when we are coming." },
   { t: "Edging And Cleanup Included", d: "Edging, trimming and a full blow-off come with every visit, never billed as extras." },
   { t: "Everything Hauled Away", d: "Clippings, branches and bags leave on our truck. Nothing is left at your curb." },
-  { t: "Your Price The Same Day", d: "Send a few photos and your written quote usually comes back the same day." },
+  { t: "An Answer The Same Day", d: "Send a few photos and Jaydin gets back to you the same day, usually within hours." },
 ];
 
 const steps = [
   { t: "Send Photos", d: "Four quick questions and a few pictures off your phone. No appointment, nobody walking your property." },
-  { t: "Get A Price", d: "A per-visit price for regular service, or a flat price for a one-time job. In writing, usually same day." },
+  { t: "Get Your Plan", d: "Jaydin texts back what your yard needs, how often, and when he can start, usually the same day." },
   { t: "Pick Your Day", d: "Regular customers get a set weekday, so the yard is cut the same day every week or every other week." },
   { t: "We Take It From There", d: "We show up, do the whole job including edging and blow-off, and text you if we spot something you should know about." },
 ];
@@ -78,7 +78,7 @@ export default function Home() {
           <p className="lead mt-5 max-w-[56ch] text-white/95">
             The best-looking yard on your street, without managing it yourself. Weekly lawn mowing,
             yard cleanups and gardening across Hayward, Castro Valley, San Leandro and nearby East
-            Bay cities. Send a few photos and your written quote comes back the same day.
+            Bay cities. Send a few photos and Jaydin gets back to you the same day.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/estimate" className="btn btn-l">Get My Free Estimate</Link>
@@ -89,7 +89,7 @@ export default function Home() {
               phones rather than wrapping to a second row. */}
           <div className="mt-8 flex flex-nowrap items-center gap-x-4 text-[0.8rem] text-[#d8e2d4] sm:gap-x-7 sm:text-[0.95rem]">
             <span className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap">
-              <Check /> Free Written Quotes
+              <Check /> Free Estimates
             </span>
             <span className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap">
               <Check /> Licensed &amp; Insured
@@ -253,7 +253,7 @@ export default function Home() {
                 ["Your Weekends Back", "Stop spending Saturday morning behind a mower. We handle it while you are doing something better."],
                 ["Curb Appeal That Holds", "A property that shows well every day of the year, whether you are selling, renting, or simply living there."],
                 ["One Number, One Person", "You deal with the owner directly. No dispatch line, no rotating crew, no explaining your yard twice."],
-                ["Nothing Hidden", "Your quote is in writing before we start, and that is the number you pay."],
+                ["Problems Caught Early", "We flag broken sprinklers, bare patches and pests before they turn into bigger fixes."],
               ].map(([t, d]) => (
                 <div key={t}>
                   <div className="h4">{t}</div>
@@ -385,7 +385,7 @@ export default function Home() {
               <div className="kicker">Pricing</div>
               <h2 className="h2 mt-2 [text-wrap:balance]">Lawn Care Pricing In Hayward</h2>
             </div>
-            <p className="text-mute-l [text-wrap:pretty] lg:max-w-[54ch] lg:justify-self-end">You get your price in writing before any work starts. That is the number you pay.</p>
+            <p className="text-mute-l [text-wrap:pretty] lg:max-w-[54ch] lg:justify-self-end">Every yard is different, so we price yours from your photos instead of guessing.</p>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
             {[
@@ -407,8 +407,8 @@ export default function Home() {
             ))}
           </div>
           <p className="t-sm mt-6 max-w-[70ch] text-mute-l">
-            You get the price in writing before we start, and that&rsquo;s the price you pay unless the
-            job changes and you okay it first.
+            Weekly service costs less per visit than every other week, and edging, trimming and cleanup
+            are always included.
           </p>
         </div>
       </section>
@@ -453,8 +453,8 @@ export default function Home() {
           <div>
             <h2 className="h2 max-w-[19ch] text-white [text-wrap:balance]">Get A Free Lawn Care Estimate In Hayward</h2>
             <p className="lead mt-4 max-w-[52ch] text-white/90">
-              Send a few photos of your property and your written quote comes back the same day.
-              No cost, no obligation, and no pressure if the number is not right for you.
+              Send a few photos of your yard. Jaydin texts you back the same day with what it needs
+              and when he can start, so it is one less thing on your list.
             </p>
           </div>
           <div className="flex min-w-[250px] flex-col gap-3">

@@ -148,9 +148,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           )}
 
           <div className="mt-8 border border-line bg-white p-6">
-            <h2 className="h3">Get A Price Today</h2>
+            <h2 className="h3">Get Your Yard On The Schedule</h2>
             <p className="mt-2 text-[0.94rem] text-mute-l">
-              Send a few photos and your written quote comes back the same day. No cost, no obligation.
+              Send a few photos and Jaydin gets back to you the same day with what it needs and when he can start.
             </p>
             <Link href="/estimate" className="btn btn-p mt-4 w-full">Get My Free Estimate</Link>
             <a href={`tel:${SITE.phoneE164}`} className="btn btn-ol mt-3 w-full">Call {SITE.phoneDisplay}</a>
