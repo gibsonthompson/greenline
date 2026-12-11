@@ -4,9 +4,9 @@ import Link from "next/link";
 import BeforeAfter from "@/components/BeforeAfter";
 
 export const metadata: Metadata = {
-  title: "Our Work",
+  title: "Lawn Care Before And After Photos",
   description:
-    "Before and after photos from real Green Line jobs across the East Bay. Cleanups, recovered lawns, gutters, and bed resets.",
+    "Before and after photos from real Green Line jobs in Hayward and the East Bay: yard cleanups, recovered lawns, gutter cleaning and bed resets.",
   alternates: { canonical: "/work" },
 };
 
@@ -15,9 +15,10 @@ export default function WorkPage() {
     <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] pb-16 pt-[clamp(6rem,10vw,8.5rem)]">
       <div className="rule" />
       <div className="kicker">Our Work</div>
-      <h1 className="h1 mt-2 max-w-[16ch]">Before And After</h1>
+      <h1 className="h1 mt-2 max-w-[18ch] [text-wrap:balance]">Lawn Care Before And After Photos</h1>
       <p className="lead mt-4 max-w-[52ch] text-mute-l">
-        Shot on a phone at the property. Every photo on this site is one of our jobs, not stock.
+        Real jobs in Hayward and nearby East Bay cities, shot on a phone at the property. Every
+        photo on this site is one of our jobs, not stock.
       </p>
 
       <figure className="mt-10 border-t-2 border-ink pt-5">

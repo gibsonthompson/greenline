@@ -280,12 +280,15 @@ export default function EstimateForm() {
         <fieldset>
           <legend className="t-display-sm">What Do You Need?</legend>
           <p className="mt-2 text-ink-60">Pick everything that applies.</p>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {[...services.map((s) => ({ slug: s.slug, name: s.name })), { slug: "other", name: "Something Else" }].map(
-              (s) => {
+              (s, i, all) => {
                 const on = form.services.includes(s.slug);
+                // An odd count would leave the last option alone on its row in
+                // the two-column layout, so it spans the full width instead.
+                const fullRow = all.length % 2 === 1 && i === all.length - 1;
                 return (
-                  <li key={s.slug}>
+                  <li key={s.slug} className={fullRow ? "sm:col-span-2" : undefined}>
                     <button
                       type="button"
                       aria-pressed={on}

@@ -21,7 +21,8 @@ export async function generateMetadata({
   if (!c) return {};
   return {
     title: `Lawn Care And Gardening In ${c.name}, CA`,
-    description: `${c.intro} Free same-day quotes from photos.`,
+    // The intro sentence alone, kept under the ~160 characters Google shows.
+    description: c.intro,
     alternates: { canonical: `/areas/${c.slug}` },
   };
 }
@@ -98,8 +99,24 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             Everything below is available in {c.name}. Each one opens its own page with what the
             work includes and how it is priced.
           </p>
+          {/* Every service, named the way people search for it plus the city. */}
+          <ul className="!ml-0 mt-4 grid list-none gap-2.5 sm:grid-cols-2">
+            {services.map((s) => (
+              <li key={s.slug} className="!mb-0">
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="flex h-full items-center justify-between gap-3 border border-line bg-white px-4 py-3 font-semibold text-green !no-underline transition-colors hover:border-green"
+                >
+                  <span>
+                    {s.name} In {c.name}
+                  </span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <aside className="mt-10 lg:mt-0">
+        <aside className="mt-10 lg:sticky lg:top-28 lg:mt-0 lg:self-start">
           {review && (
             <figure className="border-l-[3px] border-lime bg-paper-2 p-5">
               <div className="stars mb-2" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
@@ -122,23 +139,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </div>
         </aside>
       </div>
-
-      {/* Every service, named the way people search for it plus the city. */}
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((s) => (
-          <li key={s.slug}>
-            <Link
-              href={`/services/${s.slug}`}
-              className="flex h-full items-center justify-between gap-3 border border-line bg-white px-4 py-3 font-semibold text-green transition-colors hover:border-green"
-            >
-              <span>
-                {s.name} In {c.name}
-              </span>
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
 
       {c.photos && c.photos.length > 0 && (
         <figure className="mt-12">

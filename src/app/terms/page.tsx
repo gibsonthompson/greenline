@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Terms Of Service",
+  description:
+    "Green Line Lawn Care's terms for estimates, scheduling and weather, payment, and property access.",
   alternates: { canonical: "/terms" },
 };
 
@@ -25,7 +27,7 @@ export default function TermsPage() {
         fairly represent the property; if conditions on site differ materially, we will tell you
         before doing additional work and agree on any change to the price.
       </p>
-      <h2>Scheduling and weather</h2>
+      <h2>Scheduling And Weather</h2>
       <p>
         Outdoor work moves with the weather. If a visit has to shift, we will communicate and
         reschedule promptly. Recurring service runs on an agreed weekday and cadence.
@@ -35,7 +37,7 @@ export default function TermsPage() {
         Payment terms are stated on your quote. Recurring clients are billed at the agreed
         per-visit or monthly rate.
       </p>
-      <h2>Property access and condition</h2>
+      <h2>Property Access And Condition</h2>
       <p>
         Please have gates unlocked and pets secured for scheduled visits. We treat every property
         with care; if you believe something was damaged during a visit, tell us within 48 hours

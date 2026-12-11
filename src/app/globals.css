@@ -415,3 +415,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="slider"]:fo
 
 /* Anything inside a fixed-position bar keeps its own sizing */
 .gl-header .btn { width: auto; }
+/* Fixed header is ~70px tall: in-page anchors (#process, #faq) land below it. */
+section[id] { scroll-margin-top: 84px; }

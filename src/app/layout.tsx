@@ -4,18 +4,20 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/data/site";
 import { services } from "@/data/services";
-import { reviews } from "@/data/reviews";
 import { cityPages } from "@/data/city-pages";
 import SiteAnalytics from "@/components/SiteAnalytics";
+import SiteConversion from "@/components/SiteConversion";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Lawn Care & Gardening Service In Hayward, CA | Green Line Lawn Care",
-    template: "%s | Green Line Lawn Care",
+    default: "Hayward Lawn Care & Gardening Service | Green Line Lawn Care",
+    // Short brand suffix keeps page titles under the roughly 60 characters
+    // Google shows before cutting them off.
+    template: "%s | Green Line",
   },
   description:
-    "Owner-operated lawn care and gardening in Hayward, Castro Valley, San Leandro and nearby East Bay cities. Weekly mowing, yard cleanups, gutters and more. Same-day quotes.",
+    "Owner-operated lawn care and gardening in Hayward, Castro Valley, San Leandro and nearby cities. Weekly mowing, cleanups, gutters and more. Same-day quotes.",
   // Google Search Console ownership check (HTML tag method).
   verification: { google: "O9r_fpSdTwk6e6Aq0mt6pSbnCLDbmALDPbovNajG478" },
   openGraph: {
@@ -39,7 +41,7 @@ function businessSchema() {
     priceRange: "$$",
     // Service-area business: city only, no street address.
     address: { "@type": "PostalAddress", addressLocality: SITE.baseCity, addressRegion: "CA", addressCountry: "US" },
-    areaServed: cityPages.map((c) => ({ "@type": "City", name: c.name })),
+    areaServed: cityPages.map((c) => ({ "@type": "City", name: `${c.name}, CA` })),
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -57,16 +59,9 @@ function businessSchema() {
         itemOffered: { "@type": "Service", name: s.name, url: `${SITE.url}/services/${s.slug}` },
       })),
     },
-    // Self-serving reviews are ineligible for star rich results (Google,
-    // Sept 2019). Individual reviews are included for entity understanding.
-    // No aggregateRating: the site does not state an overall score, so the
-    // live Google profile stays the only source for it.
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.author },
-      reviewRating: { "@type": "Rating", ratingValue: String(r.rating) },
-      reviewBody: r.body,
-    })),
+    // No review or aggregateRating markup. The reviews on the site are copied
+    // from Google, and Google's guidelines say third-party reviews must not be
+    // marked up, and self-serving LocalBusiness reviews never show stars.
   };
 }
 
@@ -79,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SiteConversion />
         <SiteAnalytics />
       </body>
     </html>

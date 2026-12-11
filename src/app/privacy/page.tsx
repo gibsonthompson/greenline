@@ -3,6 +3,8 @@ import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  description:
+    "How Green Line Lawn Care collects, uses and protects the information and photos you send with an estimate request.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -19,7 +21,7 @@ export default function PrivacyPage() {
       </header>
 
       <div className="prose-gl mx-auto max-w-[72ch] px-[clamp(1.1rem,4.2vw,4rem)] py-14">
-      <h2>What we collect</h2>
+      <h2>What We Collect</h2>
       <p>
         When you request an estimate we collect what you give us: your name, phone number, email
         if you provide it, the property address, the services you selected, your notes, and any
@@ -33,7 +35,7 @@ export default function PrivacyPage() {
         prepare your estimate and perform the work, and are never made public without your
         permission.
       </p>
-      <h2>How we use your information</h2>
+      <h2>How We Use Your Information</h2>
       <p>
         To respond to your request, prepare quotes, schedule and perform work, and communicate
         with you about it. If you consented to text messages, we text you about your estimate and
@@ -41,7 +43,7 @@ export default function PrivacyPage() {
         the service providers that run this site (hosting, database, and messaging), who process
         it only on our behalf.
       </p>
-      <h2>Retention and your choices</h2>
+      <h2>Retention And Your Choices</h2>
       <p>
         We keep records of estimates and jobs for our business records. You can ask us to delete
         your information at any time by calling {SITE.phoneDisplay} or emailing {SITE.email}, and

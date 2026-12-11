@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "SMS Terms",
+  title: "SMS Terms And Conditions",
+  description:
+    "Green Line Lawn Care's text message terms: what we send, how often, message and data rates, and how to opt out with STOP.",
   alternates: { canonical: "/sms-terms" },
 };
 
@@ -25,13 +27,13 @@ export default function SmsTermsPage() {
         is customer-care messaging, not marketing: messages include estimate confirmations,
         pricing follow-ups, scheduling, and service updates.
       </p>
-      <h2>Frequency, rates, and opting out</h2>
+      <h2>Frequency, Rates And Opting Out</h2>
       <p>
         Message frequency varies with your request and service. Message and data rates may apply
         depending on your carrier plan. Reply STOP at any time to opt out and you will receive no
         further messages. Reply HELP for help, or call {SITE.phoneDisplay}.
       </p>
-      <h2>Your number</h2>
+      <h2>Your Number</h2>
       <p>
         Consent is not a condition of purchase. Your phone number is used for the communication
         described here and is never sold or shared for marketing by third parties. See our{" "}

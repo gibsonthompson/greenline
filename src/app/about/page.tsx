@@ -2,27 +2,30 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/data/site";
+import { services } from "@/data/services";
+import { cityPages } from "@/data/city-pages";
 
 export const metadata: Metadata = {
-  title: "About Green Line Lawn Care",
+  title: "About Our Hayward Lawn Care Company",
   description:
-    "Owner-operated lawn care serving the East Bay. Reliable weekly service, a finished look every visit, and a written price before we start.",
+    "Green Line Lawn Care is an owner-operated lawn care company based in Hayward, CA. Weekly service on a set day and a written price before we start.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] pb-16 pt-[clamp(6rem,10vw,8.5rem)]">
-      <div className="max-w-[68ch]">
+      <div className="max-w-[80ch]">
         <div>
           <div className="rule" />
           <div className="kicker">About Us</div>
-          <h1 className="h1 mt-2 max-w-[18ch]">The Lawn Company Your Neighbors Ask You About</h1>
+          <h1 className="h1 mt-2 max-w-[18ch] [text-wrap:balance]">A Hayward Lawn Care Company Your Neighbors Ask About</h1>
           <div className="mt-8 [&>p]:mt-4 [&>p]:max-w-[58ch]">
             <p>
-              Green Line Lawn Care is an owner-operated company serving homeowners and small
-              commercial properties across the East Bay. We built it around the one thing most
-              people cannot get from a lawn service: showing up.
+              Green Line Lawn Care is an owner-operated lawn care company based in Hayward, serving
+              homeowners and small commercial properties in Hayward, Castro Valley, San Lorenzo, San
+              Leandro, Union City, Fremont, Newark and East Oakland. We built it around the one thing
+              most people cannot get from a lawn service: showing up.
             </p>
             <p>
               Nearly every customer who calls us has the same history. A crew that started strong,
@@ -56,6 +59,40 @@ export default function AboutPage() {
                 <p className="mt-1 max-w-[34ch] text-[0.92rem] text-mute-l">{d}</p>
               </div>
             ))}
+          </div>
+
+          {/* What we do and where, as links into the service and city pages. */}
+          <div className="mt-9 grid gap-8 border-t border-line pt-7 md:grid-cols-2">
+            <div>
+              <h2 className="h4">What We Do</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-lime/60 bg-lime/10 px-3 text-[0.88rem] font-semibold text-forest hover:border-green"
+                    >
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="h4">Where We Work</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {cityPages.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/areas/${c.slug}`}
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-green/40 bg-white px-3 text-[0.88rem] font-semibold text-green hover:border-green"
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="mt-9 flex flex-wrap gap-3">

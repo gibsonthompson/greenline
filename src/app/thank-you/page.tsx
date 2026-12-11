@@ -4,6 +4,7 @@ import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Estimate Request Received",
+  description: "Your Green Line Lawn Care estimate request was received.",
   robots: { index: false, follow: false },
 };
 

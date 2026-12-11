@@ -4,9 +4,9 @@ import { cityPages } from "@/data/city-pages";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Service Areas: Hayward And Nearby East Bay Cities",
+  title: "Service Areas Around Hayward, CA",
   description:
-    "Green Line Lawn Care is based in Hayward and serves Castro Valley, San Lorenzo, San Leandro, Union City, Fremont, Newark and Oakland. See what we do in each city.",
+    "Based in Hayward and serving Castro Valley, San Lorenzo, San Leandro, Union City, Fremont, Newark and East Oakland. See what we do in each city.",
   alternates: { canonical: "/areas" },
 };
 

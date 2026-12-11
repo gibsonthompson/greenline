@@ -45,7 +45,7 @@ export default function ServiceArea() {
             <li key={c.slug} className="break-inside-avoid">
               <Link
                 href={`/areas/${c.slug}`}
-                className="block py-2 text-[0.95rem] font-semibold text-green hover:underline hover:underline-offset-4"
+                className="block py-2 text-[0.95rem] font-semibold text-lime-br hover:underline hover:underline-offset-4"
               >
                 {c.name}
               </Link>

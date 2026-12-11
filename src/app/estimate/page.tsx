@@ -4,9 +4,9 @@ import EstimateForm from "@/components/EstimateForm";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Free Estimate",
+  title: "Free Lawn Care Estimate In Hayward",
   description:
-    "Tell us what you need, add a few photos from your camera roll, and get a written lawn care price the same day. Free, no obligation.",
+    "Get a free lawn care estimate in Hayward and nearby East Bay cities. Tell us what you need, add a few photos, and get a written price the same day.",
   alternates: { canonical: "/estimate" },
 };
 
@@ -20,22 +20,22 @@ export default function EstimatePage() {
         <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] pb-12 pt-[clamp(6rem,10vw,8.5rem)]">
           <div className="rule" />
           <div className="kicker">Free Estimate</div>
-          <h1 className="h1 mt-2 max-w-[18ch] text-white">Get Your Price Today</h1>
+          <h1 className="h1 mt-2 max-w-[18ch] text-white [text-wrap:balance]">Get A Free Lawn Care Estimate</h1>
           <p className="lead mt-4 max-w-[52ch] text-white/90">
             Four quick steps and a few photos from your camera roll. Most requests get a written
             price back the same day, with no cost and no obligation.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.92rem] text-[#d8e2d4]">
-            <span>Licensed &amp; insured</span>
-            <span>No site visit needed</span>
-            <span>No obligation</span>
+            <span>Licensed &amp; Insured</span>
+            <span>No Site Visit Needed</span>
+            <span>No Obligation</span>
           </div>
         </div>
       </header>
 
       <div className="bg-paper-2 py-14">
         <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)]">
-          <div className="mx-auto max-w-2xl border border-line bg-white p-6 shadow-[0_2px_20px_rgba(17,26,19,.06)] md:p-10">
+          <div id="estimate-form" className="mx-auto max-w-2xl scroll-mt-28 border border-line bg-white p-6 shadow-[0_2px_20px_rgba(17,26,19,.06)] md:p-10">
             {/* EstimateForm reads useSearchParams, so it renders client-side.
                 A shape-matched skeleton avoids a text flash on load. */}
             <Suspense

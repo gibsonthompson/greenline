@@ -5,7 +5,7 @@ import { services } from "@/data/services";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Lawn Care And Landscaping Services In Hayward, CA",
+  title: "Lawn Care Services In Hayward, CA",
   description:
     "Lawn mowing, yard and leaf cleanups, gutter cleaning, hedge trimming, sod, seeding, landscape design and tree removal in Hayward and nearby East Bay cities.",
   alternates: { canonical: "/services" },
@@ -23,7 +23,7 @@ export default function ServicesPage() {
         Every visit ends with the edges cut and the walks blown clean.
       </p>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
         {services.map((s) => (
           <Link
             key={s.slug}
@@ -31,12 +31,12 @@ export default function ServicesPage() {
             className="group flex flex-col border border-line bg-white transition-shadow hover:shadow-[0_6px_28px_rgba(17,26,19,.10)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-forest-2">
-              <Image src={s.photo} alt={s.photoAlt} fill sizes="(min-width:1080px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover saturate-[1.06]" />
+              <Image src={s.photo} alt={s.photoAlt} fill sizes="(min-width:1080px) 33vw, 50vw" className="object-cover saturate-[1.06]" />
             </div>
-            <div className="flex flex-1 flex-col gap-2 p-6">
-              <h2 className="h3">{s.name}</h2>
-              <p className="text-[0.94rem] text-mute-l">{s.short}</p>
-              <span className="mt-auto pt-4 text-[0.9rem] font-bold text-green">
+            <div className="flex flex-1 flex-col gap-2 p-3.5 sm:p-6">
+              <h2 className="h3 [text-wrap:balance]">{s.name}</h2>
+              <p className="hidden text-[0.94rem] text-mute-l sm:block">{s.short}</p>
+              <span className="mt-auto pt-1 text-[0.85rem] font-bold text-green sm:pt-4 sm:text-[0.9rem]">
                 See Details <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
               </span>
             </div>

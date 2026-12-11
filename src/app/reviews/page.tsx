@@ -3,9 +3,9 @@ import GoogleReviews from "@/components/GoogleReviews";
 import { reviewLink } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Reviews",
+  title: "Green Line Lawn Care Reviews",
   description:
-    "What Green Line Lawn Care customers say on Google, reproduced word for word.",
+    "Read Green Line Lawn Care reviews from customers in Hayward and the East Bay, copied word for word from our Google profile.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -14,9 +14,10 @@ export default function ReviewsPage() {
     <div className="mx-auto max-w-[1340px] px-[clamp(1.1rem,4.2vw,4rem)] pb-16 pt-[clamp(6rem,10vw,8.5rem)]">
       <div className="rule" />
       <div className="kicker">Reviews</div>
-      <h1 className="h1 mt-2 max-w-[18ch]">What Our Customers Say</h1>
+      <h1 className="h1 mt-2 max-w-[18ch] [text-wrap:balance]">Green Line Lawn Care Reviews</h1>
       <p className="lead mt-4 max-w-[52ch] text-mute-l">
-        Pulled straight from Google and left exactly as written, spelling and all.
+        What customers in Hayward and the nearby East Bay cities say about us, pulled straight
+        from Google and left exactly as written.
       </p>
 
       <div className="mt-10">

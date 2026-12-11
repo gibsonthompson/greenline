@@ -5,9 +5,9 @@ import { getAllPosts, CATEGORY_LABELS } from "@/lib/blog";
 export const revalidate = 3600; // ISR + on-demand via /api/revalidate
 
 export const metadata: Metadata = {
-  title: "Blog: Bay Area Lawn Care, Explained Plainly",
+  title: "Lawn Care Tips For Hayward And The East Bay",
   description:
-    "Mowing heights, seasonal schedules, costs, and problem diagnosis for East Bay lawns, written without the fluff.",
+    "Lawn care tips for Hayward and East Bay yards: mowing heights, seasonal schedules, costs, local rules and rebates, and fixing common lawn problems.",
   alternates: { canonical: "/blog" },
 };
 
@@ -16,10 +16,10 @@ export default async function BlogIndex() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-16 pt-[clamp(6rem,10vw,8.5rem)] md:px-8">
-      <h1 className="h2 max-w-[18ch] [text-wrap:balance]">Lawn Care, Explained Plainly</h1>
+      <h1 className="h2 max-w-[20ch] [text-wrap:balance]">Lawn Care Tips For Hayward And The East Bay</h1>
       <p className="lead mt-4 max-w-[52ch] text-mute-l">
-        What East Bay lawns actually need, month by month and problem by problem. No fluff, no
-        upsell, real numbers.
+        What lawns in Hayward and the East Bay actually need, month by month and problem by
+        problem. Plain answers and real numbers.
       </p>
 
       {posts.length === 0 ? (

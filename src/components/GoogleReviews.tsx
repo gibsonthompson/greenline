@@ -22,7 +22,9 @@ const Stars = () => (
   </span>
 );
 
-export default function GoogleReviews({ limit }: { limit?: number }) {
+// mobileLimit hides reviews past that number on phones only, so the
+// homepage does not turn into a wall of six full reviews on a small screen.
+export default function GoogleReviews({ limit, mobileLimit }: { limit?: number; mobileLimit?: number }) {
   const shown = limit ? reviews.slice(0, limit) : reviews;
 
   return (
@@ -55,8 +57,8 @@ export default function GoogleReviews({ limit }: { limit?: number }) {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {shown.map((r) => (
-          <article key={r.id} className="gcard">
+        {shown.map((r, i) => (
+          <article key={r.id} className={`gcard ${mobileLimit !== undefined && i >= mobileLimit ? "max-md:!hidden" : ""}`}>
             <div className="flex items-center gap-3">
               <div
                 className="grid h-[38px] w-[38px] flex-none place-items-center rounded-full font-[family-name:var(--font-display)] text-[1.02rem] text-white"
