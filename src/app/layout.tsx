@@ -52,7 +52,7 @@ function businessSchema() {
         closes: "23:59",
       },
     ],
-    sameAs: [SITE.instagram, SITE.facebook],
+    sameAs: [SITE.instagram, SITE.facebook, "https://www.google.com/maps?cid=11271783705488563178"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Lawn care services",
