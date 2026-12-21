@@ -159,33 +159,22 @@ async function alertInternal(body: string, template: string, ids: { leadId?: str
 /* --------------------------------------------------------------- messages */
 
 export async function notifyNewLead(lead: {
-  id: string; name: string; phone: string; city: string | null;
+  id: string; name: string; phone: string; city: string | null; zip?: string | null;
   services: string[]; photoCount: number; outOfArea: boolean;
 }) {
   const svc = lead.services.map(titleCase).join(", ") || "Not Specified";
   const photos = `${lead.photoCount} Photo${lead.photoCount === 1 ? "" : "s"}`;
+  const place =
+    [lead.city, lead.zip].filter(Boolean).join(" ") || "No City Or ZIP";
+  const where = lead.outOfArea && lead.zip ? `${place} (Outside Regular Area)` : place;
   await alertInternal(
     `New Estimate Request\n` +
       `${lead.name} \u00b7 ${formatDisplay(lead.phone)}\n` +
-      `${lead.city ?? "No City"} \u00b7 ${svc}\n` +
+      `${where} \u00b7 ${svc}\n` +
       `${photos}\n${SITE.url}/admin/leads/${lead.id}`,
     "owner-new-lead",
     { leadId: lead.id }
   );
-}
-
-export async function notifyCustomerReceived(lead: { id: string; name: string; phone: string }) {
-  const first = lead.name.split(/\s+/)[0];
-  await send({
-    to: lead.phone,
-    audience: "customer",
-    template: "customer-confirmation",
-    leadId: lead.id,
-    body:
-      `Green Line Lawn Care: Thanks ${first}, we have your request. ` +
-      `You'll have a price back today. Questions in the meantime? Reply here or call ${SITE.phoneDisplay}. ` +
-      `Reply STOP to opt out.`,
-  });
 }
 
 export async function notifyQuoteSent(lead: {
@@ -279,6 +268,22 @@ export async function notifyReviewRequest(contact: {
     contactId: contact.id,
     body: renderReviewMessage(template, contact.firstName, reviewLink()),
   });
+}
+
+/** A customer texted the alerts number (usually a reply to one of our
+ *  texts). That number is not watched by anyone, so forward the message to
+ *  the owner and the developer copy with who it is and where to answer. */
+export async function notifyInboundReply(msg: {
+  from: string; text: string; name: string | null; leadId: string | null;
+}) {
+  const who = msg.name ? `${msg.name} \u00b7 ${formatDisplay(msg.from)}` : formatDisplay(msg.from);
+  const link = msg.leadId ? `\n${SITE.url}/admin/leads/${msg.leadId}` : "";
+  await alertInternal(
+    `Customer Text Reply\n${who}\n"${msg.text.slice(0, 600)}"\n` +
+      `Text or call them back from your phone at ${formatDisplay(msg.from)}.${link}`,
+    "owner-inbound-reply",
+    msg.leadId ? { leadId: msg.leadId } : {}
+  );
 }
 
 export async function notifySystem(message: string) {

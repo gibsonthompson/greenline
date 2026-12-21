@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase-admin";
-import { notifyNewLead, notifyCustomerReceived } from "@/lib/notify";
+import { notifyNewLead } from "@/lib/notify";
 import { allow } from "@/lib/rate-limit";
 import { toE164 } from "@/lib/phone";
-import { zipStatus } from "@/data/service-zips";
+import { zipStatus, cityForZip } from "@/data/service-zips";
 import { SITE } from "@/data/site";
 
 export const runtime = "nodejs";
@@ -75,6 +75,9 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // The quick quote pop-up only asks for a ZIP, so fill the city from it.
+  const city = String(body.city ?? "").trim().slice(0, 80) || cityForZip(zip);
+
   const smsConsent = Boolean(body.smsConsent);
   const { data: lead, error } = await admin
     .from("gl_leads")
@@ -82,7 +85,7 @@ export async function POST(req: NextRequest) {
       status: "new",
       services: servicesArr,
       address_line: String(body.address ?? "").slice(0, 200) || null,
-      city: String(body.city ?? "").slice(0, 80) || null,
+      city,
       zip: zip || null,
       out_of_area: zipStatus(zip) !== "core",
       name,
@@ -141,7 +144,7 @@ export async function POST(req: NextRequest) {
           phone,
           email: String(body.email ?? "") || null,
           address_line: String(body.address ?? "") || null,
-          city: String(body.city ?? "") || null,
+          city,
           zip: zip || null,
           source: "website",
         })
@@ -160,11 +163,10 @@ export async function POST(req: NextRequest) {
   // notify problem can never fail the request now that it is awaited.
   try {
     await notifyNewLead({
-      id: lead.id, name, phone, city: String(body.city ?? "") || null,
+      id: lead.id, name, phone, city, zip: zip || null,
       services: servicesArr, photoCount: photoPaths.length,
       outOfArea: zipStatus(zip) !== "core",
     });
-    if (smsConsent) await notifyCustomerReceived({ id: lead.id, name, phone });
   } catch {
     /* lead already saved; never fail the request on a notification error */
   }

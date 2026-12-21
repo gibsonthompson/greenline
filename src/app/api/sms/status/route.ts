@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase-admin";
-import { setOptOut, notifySystem } from "@/lib/notify";
+import { setOptOut, notifySystem, notifyInboundReply } from "@/lib/notify";
 import { toE164 } from "@/lib/phone";
 import { SITE } from "@/data/site";
 
@@ -61,8 +61,6 @@ export async function POST(req: NextRequest) {
 
     if (STOP_WORDS.includes(upper)) {
       await setOptOut(from, true, "STOP", "inbound-sms");
-    } else if (START_WORDS.includes(upper)) {
-      await setOptOut(from, false, upper, "inbound-sms");
     } else if (upper === "HELP") {
       // HELP must answer even for an opted-out number, so it bypasses the
       // opt-out-checked send path.
@@ -78,6 +76,21 @@ export async function POST(req: NextRequest) {
           }),
         }).catch(() => {});
       }
+    } else if (text) {
+      // A real reply ("YES" to a quote, a question, details about the yard).
+      // START words also re-subscribe, but the message is still passed on:
+      // "YES" here usually means "book me", not "opt me in".
+      if (START_WORDS.includes(upper)) await setOptOut(from, false, upper, "inbound-sms");
+      const { data: lead } = await admin
+        .from("gl_leads").select("id,name").eq("phone", from)
+        .order("created_at", { ascending: false }).limit(1).maybeSingle();
+      let name = (lead?.name as string | undefined) ?? null;
+      if (!name) {
+        const { data: c } = await admin
+          .from("gl_contacts").select("first_name,last_name").eq("phone", from).limit(1).maybeSingle();
+        name = c ? [c.first_name, c.last_name].filter(Boolean).join(" ") || null : null;
+      }
+      await notifyInboundReply({ from, text, name, leadId: (lead?.id as string | undefined) ?? null });
     }
   }
 
